@@ -6,7 +6,7 @@ A macOS-inspired desktop project with original branding and implementation, init
 
 ## Current status
 
-Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. The image build and shell must still pass CI and VM testing before we can claim a working bootable release.
+Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. CI successfully built the Debian 13 (Trixie) amd64 ISO from commit `72345ea`, verified its SHA-256 and BIOS/UEFI El Torito entries, and uploaded the artifact. QEMU/VirtualBox firmware boot and live GNOME desktop tests are still outstanding; this is not yet a release-ready OS.
 
 ## Browser prototype
 
@@ -30,6 +30,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [ISO build guide](docs/BOOTABLE-ISO.md)
 - [VM test checklist](docs/SHELL-VM-TEST.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Latest verified ISO build](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46269318129)
 
 ## Development principles
 

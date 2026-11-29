@@ -18,6 +18,12 @@ on:
       - "app.js"
       - "index.html"
       - "styles.css"
+      - "shell/gnome-extension/**"
+      - "scripts/run-vm.sh"
+      - "scripts/validate-native.sh"
+      - "config/includes.chroot/usr/share/applications/mac-desktop-settings.desktop"
+      - "config/includes.chroot/usr/share/icons/hicolor/scalable/apps/mac-desktop-settings.svg"
+      - "config/includes.chroot/usr/share/gnome-shell/extensions/mac-shell@macos-project/**"
       - ".github/workflows/validate-prototype.yml"
   workflow_dispatch:
 

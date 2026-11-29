@@ -35,6 +35,8 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 - [ ] Files, Web, Text Editor, Settings, Terminal icons show
 - [ ] Dock favorites launch the expected apps
 - [ ] MAC Desktop Settings opens from the application grid and panel menu
+- [ ] With auto-hide enabled before login, the Dock starts hidden and reveals when the pointer enters the primary monitor's bottom edge zone
+- [ ] With two monitors, moving to the secondary monitor's bottom edge does not reveal the primary Dock
 - [ ] Dock auto-hide reveals on pointer approach and hides away from the bottom edge
 - [ ] With system animations disabled, Dock fade transitions and magnification stop; restore animations and confirm normal behavior
 - [ ] On GNOME 51+, enable reduced motion and confirm Dock transitions and magnification remain disabled

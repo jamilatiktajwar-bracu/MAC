@@ -53,7 +53,7 @@ If the shell extension did not auto-load:
 gnome-extensions enable mac-shell@macos-project
 ```
 
-See the [VM checklist](SHELL-VM-TEST.md) and [VM test result template](VM-TEST-RESULTS-TEMPLATE.md). Build, boot, splash theme, wallpaper, and shell behavior remain unverified until the corresponding tests are run and recorded.
+See the [VM checklist](SHELL-VM-TEST.md) and [VM test result template](VM-TEST-RESULTS-TEMPLATE.md). The CI build, generated ISO SHA-256, and BIOS/UEFI El Torito entries are verified for [commit `72345ea` / run `46269318129`](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46269318129). Actual BIOS/UEFI firmware boot, live GNOME session, Plymouth splash, wallpaper, and shell behavior remain unverified until the corresponding VM tests are run and recorded.
 
 ## Troubleshooting and safety
 

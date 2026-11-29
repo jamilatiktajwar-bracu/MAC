@@ -2,7 +2,7 @@
 
 ## Current milestone: v0.8-dev — native desktop settings and boot validation
 
-The repository has a browser UI prototype, an experimental GNOME extension, and a live-build configuration with GitHub Actions automation for a Debian 13 (Trixie) GNOME live ISO. Native MAC Desktop Settings, dock auto-hide, favorites, and Files shortcuts are implemented; ISO build and VM boot remain unverified. The ISO build and VM boot remain unverified.
+The repository has a browser UI prototype, an experimental GNOME extension, and a live-build configuration with GitHub Actions automation for a Debian 13 (Trixie) GNOME live ISO. Native MAC Desktop Settings, dock auto-hide, favorites, Files shortcuts, and reduced-motion-aware Dock behavior are implemented. CI has successfully built an ISO and verified its checksum and BIOS/UEFI boot catalog; actual VM firmware boot and GNOME desktop runtime testing remain outstanding.
 
 ### Browser prototype
 - From the repository root, run `python3 -m http.server 8000`.
@@ -40,4 +40,5 @@ See [Shell VM test plan](SHELL-VM-TEST.md). Only test in a disposable Debian GNO
 - v0.5: Debian Stable + GNOME/Wayland architecture documented; extension scaffold added.
 - v0.5.1: panel menu, dock shortcuts, searchable launcher scaffold.
 - v0.5.2: icon dock, running-app indicators, keyboard navigation.
-- v0.6: live ISO build pipeline added; CI build and VM testing pending.
+- v0.6: live ISO build pipeline added.
+- v0.8-dev: native MAC Desktop Settings, editable Dock favorites, auto-hide, reduced-motion support, Debian Trixie ISO build and CI checksum/boot-catalog verification; QEMU/VirtualBox runtime checks remain pending.

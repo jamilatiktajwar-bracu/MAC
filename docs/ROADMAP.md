@@ -17,8 +17,8 @@
 - [x] Add GNOME System Monitor, Calculator, Disk Utility, and extension preferences
 - [x] Add MAC dconf defaults, wallpaper, and boot-theme assets
 - [x] Add generated build hook for dconf compilation and Plymouth initramfs update
-- [x] Complete successful CI ISO build (Build #132, commit `8e5b3ea`, 2026-11-29; Debian Trixie live-build completed and generated the amd64 ISO)
-- [x] Verify generated ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,803,091,968 bytes; SHA-256 `688b34ae72852e7c49ebadd17c2fa938d1410999ff21562471be67d7852c5b47`; artifact uploaded as `MAC-OS-live-amd64`; the artifact ZIP was not independently downloaded/rehashed)
+- [x] Complete successful CI ISO build (GitHub Actions run [#46269318129](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46269318129), commit `72345ea`, 2026-11-29; Debian Trixie live-build generated the amd64 hybrid ISO)
+- [x] Verify generated ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,803,091,968 bytes; SHA-256 `a515f082a6921a105368075498af05e3a7eb3ab74c978fd0d6bab3fb1de9fff2`; artifact uploaded as `MAC-OS-live-amd64`; artifact ZIP has a separate digest and was not independently downloaded/rehashed here)
 - [x] Add QEMU BIOS/UEFI launch helper and VM test matrix
 - [ ] Boot in QEMU/VirtualBox (BIOS and UEFI)
 - [ ] Verify networking, audio, display, and live-session stability
@@ -34,7 +34,8 @@
 - [x] Native launcher adapts to smaller displays and monitor changes
 - [x] Native dock and launcher keyboard-focus styling
 - [ ] Theme, icon, animation, and full accessibility pass
-- [x] Native Dock respects GNOME global animation and reduced-motion preferences (static validation added; GNOME runtime verification pending)
+- [x] Native Dock respects GNOME global animation and GNOME 51+ reduced-motion preferences (static validation added; GNOME runtime verification pending)
+- [x] Dock auto-hide starts hidden when enabled and only reveals in the primary monitor's bottom edge zone (static validation added; multi-monitor runtime verification pending)
 - [x] Browser prototype window shortcuts (close, minimize, maximize)
 - [x] Persistent Dock magnification preference in browser prototype
 - [x] Native shell launcher shortcut and keyboard navigation/focus styling

@@ -8,7 +8,8 @@ Experimental GNOME Shell extension. Current features:
 - MAC panel menu switch to persistently enable/disable dock magnification with GSettings
 - Native libadwaita MAC Desktop Settings for dock auto-hide, magnification, and editable favorite desktop IDs with drag-and-drop reordering
 - Configurable dock favorites that rebuild immediately when saved
-- Optional dock auto-hide with bottom-edge pointer reveal
+- Optional dock auto-hide, initially hidden on session enable, with reveal restricted to the primary monitor's bottom edge
+- Native Dock transitions and magnification respect GNOME animation settings; reduced-motion preference is also honored on GNOME 51+
 - MAC menu shortcuts to open Home and Downloads in Files
 - Searchable installed-app launcher with icons and Up/Down/Enter/Escape controls
 - Configurable keyboard shortcut (default Super+K) to open the launcher
@@ -44,6 +45,8 @@ Log out/in if needed. On Wayland, don't restart Shell with Alt+F2, R.
 - App-grid button and Super+K open launcher; typing filters; arrows change selection; Enter launches; Escape closes.
 - Running favorites have a dot indicator.
 - Dock remains correctly positioned after display/monitor changes.
+- With auto-hide enabled, the Dock starts hidden and reveals only in the primary monitor's bottom edge zone.
+- On GNOME 51+, the Dock follows the system reduced-motion preference.
 - Dock magnification and auto-hide settings persist through the extension's GSettings schema.
 - MAC Desktop Settings opens from the panel menu or application grid.
 - Favorite desktop IDs can be added, removed, saved, and restored to defaults.

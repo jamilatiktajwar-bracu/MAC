@@ -34,8 +34,9 @@ export default class MacShellExtension extends Extension {
       if (!this._dock || !this._settings?.get_boolean('dock-auto-hide')) return Clutter.EVENT_PROPAGATE;
       const monitor = Main.layoutManager.primaryMonitor;
       if (!monitor) return Clutter.EVENT_PROPAGATE;
-      const [, y] = event.get_coords();
-      const visible = y >= monitor.y + monitor.height - 108;
+      const [x, y] = event.get_coords();
+      const onPrimaryMonitor = x >= monitor.x && x < monitor.x + monitor.width;
+      const visible = onPrimaryMonitor && y >= monitor.y + monitor.height - 108;
       if (visible !== this._dockVisible) {
         this._dockVisible = visible;
         this._dock.set_reactive(visible);
@@ -121,11 +122,20 @@ export default class MacShellExtension extends Extension {
 
   _applyDockAutoHide() {
     if (!this._dock) return;
+
     if (!this._settings.get_boolean('dock-auto-hide')) {
       this._dockVisible = true;
       this._dock.set_reactive(true);
       this._dock.set_opacity(255);
+      return;
     }
+
+    // Start hidden when auto-hide is enabled; pointer motion in the primary
+    // monitor's bottom reveal zone will show the Dock.
+    this._dockVisible = false;
+    this._dock.set_reactive(false);
+    this._dock.remove_all_transitions();
+    this._dock.set_opacity(0);
   }
 
   _animationsEnabled() {
