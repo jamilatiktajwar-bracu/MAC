@@ -4,11 +4,11 @@ The build script runs with Debian 13 (Trixie) `live-build` from the matching Deb
 
 ## Local build (Debian 13 Trixie)
 
-Use a Debian 13 (Trixie) host or disposable container. The selected `live-build` package must support `--bootloaders` so Syslinux BIOS and GRUB EFI can be included together. The build intentionally uses the matching Trixie host tools (`--build-with-chroot false`) for the binary stage.
+Use a Debian 13 (Trixie) host or disposable container. The selected `live-build` package must support `--bootloaders` so Syslinux BIOS and GRUB EFI can be included together. The GRUB EFI preparation stage also requires the host package `grub-efi-ia32-bin` even for an amd64 ISO; install it before building. The build intentionally uses the matching Trixie host tools (`--build-with-chroot false`) for the binary stage.
 
 ```bash
 sudo apt update
-sudo apt install ca-certificates git live-build debootstrap debian-archive-keyring xorriso genisoimage squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools syslinux-utils isolinux dctrl-tools nodejs python3 libglib2.0-bin
+sudo apt install ca-certificates git live-build debootstrap debian-archive-keyring xorriso genisoimage squashfs-tools grub-pc-bin grub-efi-amd64-bin grub-efi-ia32-bin mtools syslinux-utils isolinux dctrl-tools nodejs python3 libglib2.0-bin
 sudo bash ./scripts/build-iso.sh
 ```
 
@@ -60,6 +60,7 @@ See the [VM checklist](SHELL-VM-TEST.md) and [VM test result template](VM-TEST-R
 - Review full live-build and GitHub Actions logs.
 - The hybrid ISO requires Syslinux/ISOLINUX to be the first BIOS bootloader so the `isohybrid` utility can add the hybrid MBR/GPT structures; GRUB EFI is included as the UEFI boot entry. Do not configure GRUB PC as the first loader for this Syslinux hybrid workflow.
 - If live-build reports missing `binary/live/vmlinuz`, check that `--linux-packages linux-image` is enabled (not `none`) and that the kernel package is included; the build now explicitly checks for both kernel and initramfs files.
+- If the EFI stage reports `You need to install grub-efi-ia32-bin on your host system`, install that package in the Debian Trixie build environment; CI and the local prerequisite list include it.
 - Check the root directory for the ISO outputs if the expected file name is absent.
 - Make sure network and disk space are sufficient.
 - Inspect shell errors with `journalctl --user -b | grep -i -E 'gnome-shell|mac-shell'`.

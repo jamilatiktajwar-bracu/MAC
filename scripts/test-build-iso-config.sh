@@ -4,6 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_SCRIPT="$ROOT/scripts/build-iso.sh"
 PACKAGE_LIST="$ROOT/config/package-lists/mac-desktop.list.chroot"
+WORKFLOW="$ROOT/.github/workflows/build-iso.yml"
+SECURITY_SOURCE="deb https://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware"
 
 if grep -Fq -- '--linux-packages none' "$BUILD_SCRIPT"; then
   echo "live-build kernel installation must not be disabled." >&2
@@ -13,5 +15,12 @@ grep -Fq -- '--linux-packages linux-image' "$BUILD_SCRIPT"
 grep -Fqx 'linux-image-amd64' "$PACKAGE_LIST"
 grep -Fq 'binary/live/vmlinuz' "$BUILD_SCRIPT"
 grep -Fq 'binary/live/initrd.img' "$BUILD_SCRIPT"
+grep -Fq -- '--apt-secure true' "$BUILD_SCRIPT"
+grep -Fq -- '--bootloaders "syslinux grub-efi"' "$BUILD_SCRIPT"
+grep -Fq 'grub-efi-ia32-bin' "$WORKFLOW"
+for suffix in chroot binary; do
+  grep -Fqx "$SECURITY_SOURCE" "$ROOT/config/archives/mac-security.list.$suffix"
+done
+cmp "$ROOT/config/archives/mac-security.list.chroot" "$ROOT/config/archives/mac-security.list.binary"
 
-echo "ISO build config keeps the Linux kernel package and checks live boot files."
+echo "ISO build config keeps kernel, BIOS/UEFI boot, signed APT sources, and host EFI tools."
