@@ -9,6 +9,10 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 node --input-type=module --check < "$EXT/extension.js"
+grep -Fq 'St.ReducedMotion?.REDUCE' "$EXT/extension.js"
+grep -Fq 'this._stSettings.enable_animations' "$EXT/extension.js"
+grep -Fq "property.name === 'reduced-motion'" "$EXT/extension.js"
+grep -Fq 'this._dock.remove_all_transitions()' "$EXT/extension.js"
 node --input-type=module --check < "$EXT/prefs.js"
 bash -n "$ROOT/scripts/run-vm.sh"
 python3 -m json.tool "$EXT/metadata.json" >/dev/null

@@ -20,6 +20,11 @@ const FAVORITES = [
 export default class MacShellExtension extends Extension {
   enable() {
     this._settings = this.getSettings();
+    this._stSettings = St.Settings.get();
+    this._stSettingsSignal = this._stSettings.connect('notify', (_object, property) => {
+      if (property.name === 'enable-animations' || property.name === 'reduced-motion')
+        this._applyMotionPreference();
+    });
     Main.wm.addKeybinding('toggle-launcher', this._settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.NORMAL, () => this._toggleLauncher());
     this._buildPanelMenu();
     this._buildDock();
@@ -34,7 +39,11 @@ export default class MacShellExtension extends Extension {
       if (visible !== this._dockVisible) {
         this._dockVisible = visible;
         this._dock.set_reactive(visible);
-        this._dock.ease({ opacity: visible ? 255 : 0, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        if (this._animationsEnabled()) {
+          this._dock.ease({ opacity: visible ? 255 : 0, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD });
+        } else {
+          this._dock.set_opacity(visible ? 255 : 0);
+        }
       }
       return Clutter.EVENT_PROPAGATE;
     });
@@ -119,6 +128,25 @@ export default class MacShellExtension extends Extension {
     }
   }
 
+  _animationsEnabled() {
+    const reducedMotion = St.ReducedMotion?.REDUCE;
+    if (reducedMotion !== undefined && this._stSettings.reduced_motion === reducedMotion)
+      return false;
+    return this._stSettings.enable_animations;
+  }
+
+  _applyMotionPreference() {
+    if (this._animationsEnabled() || !this._dock)
+      return;
+
+    this._dock.remove_all_transitions();
+    this._dock.set_opacity(this._dockVisible ? 255 : 0);
+    for (const child of this._dock.get_children()) {
+      child.set_scale(1, 1);
+      child.set_translation(0, 0, 0);
+    }
+  }
+
   _addDockApp(label, desktopId) {
     const app = Gio.DesktopAppInfo.new(desktopId);
     const icon = app?.create_icon_texture(32) ?? new St.Label({ text: label.slice(0, 1) });
@@ -151,7 +179,7 @@ export default class MacShellExtension extends Extension {
 
   _wireDockMagnification(button) {
     button.connect('enter-event', () => {
-      if (this._settings?.get_boolean('dock-magnification')) {
+      if (this._settings?.get_boolean('dock-magnification') && this._animationsEnabled()) {
         button.set_scale(1.18, 1.18);
         button.set_translation(0, -7, 0);
       }
@@ -326,6 +354,10 @@ export default class MacShellExtension extends Extension {
     this._autoHideSignal = null;
     if (this._stageMotionSignal) global.stage.disconnect(this._stageMotionSignal);
     this._stageMotionSignal = null;
+    if (this._stSettingsSignal)
+      this._stSettings.disconnect(this._stSettingsSignal);
+    this._stSettingsSignal = null;
+    this._stSettings = null;
     this._settings = null;
     if (this._runningAppsTimer) GLib.source_remove(this._runningAppsTimer);
     this._runningAppsTimer = null;

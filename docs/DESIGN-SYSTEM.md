@@ -23,7 +23,7 @@ MAC is an original desktop experience with familiar desktop conventions, not an 
 - Desktop panel and dock use restrained blur; avoid blur on content-heavy views.
 - Rounded corners: 10–14 px for controls, 18–24 px for shell surfaces.
 - Spacing rhythm: 4 / 8 / 12 / 16 / 24 / 32 px.
-- Animation should be short, calm, and disabled/reduced when accessibility preferences request it.
+- Animation should be short and calm. The native Dock follows GNOME's global animation setting and, on GNOME 51+, the reduced-motion preference; it removes Dock transitions and magnification when motion is disabled.
 
 ## Desktop behavior
 - Top panel contains the MAC entry point, app/menu context, status controls, and clock.
@@ -39,4 +39,4 @@ MAC is an original desktop experience with familiar desktop conventions, not an 
 - Keep the system shell reversible and retain GNOME's underlying accessibility/window management while developing.
 
 ## Implementation status
-This document describes a direction, not a completed product-wide theme. Validate contrast, scaling, RTL, reduced motion, and screen-reader behavior before release.
+This document describes a direction, not a completed product-wide theme. Native Dock reduced-motion handling is implemented but still needs GNOME runtime verification. Validate contrast, scaling, RTL, reduced motion, and screen-reader behavior before release.

@@ -36,6 +36,8 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 - [ ] Dock favorites launch the expected apps
 - [ ] MAC Desktop Settings opens from the application grid and panel menu
 - [ ] Dock auto-hide reveals on pointer approach and hides away from the bottom edge
+- [ ] With system animations disabled, Dock fade transitions and magnification stop; restore animations and confirm normal behavior
+- [ ] On GNOME 51+, enable reduced motion and confirm Dock transitions and magnification remain disabled
 - [ ] Dock auto-hide setting persists after logout/login
 - [ ] Favorite application IDs can be edited and saved in MAC Desktop Settings
 - [ ] Favorites can be reordered by dragging rows and by the accessible Up/Down buttons
