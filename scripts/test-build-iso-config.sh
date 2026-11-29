@@ -19,9 +19,10 @@ grep -Fq -- '--apt-secure true' "$BUILD_SCRIPT"
 grep -Fq -- '--bootloaders "syslinux grub-efi"' "$BUILD_SCRIPT"
 grep -Fq 'grub-efi-ia32-bin' "$WORKFLOW"
 grep -Fq 'dosfstools' "$WORKFLOW"
+grep -Fq 'librsvg2-bin' "$WORKFLOW"
 for suffix in chroot binary; do
   grep -Fqx "$SECURITY_SOURCE" "$ROOT/config/archives/mac-security.list.$suffix"
 done
 cmp "$ROOT/config/archives/mac-security.list.chroot" "$ROOT/config/archives/mac-security.list.binary"
 
-echo "ISO build config keeps kernel, BIOS/UEFI boot, signed APT sources, and GRUB EFI host tools."
+echo "ISO build config keeps kernel, BIOS/UEFI boot, signed APT sources, and GRUB EFI/splash host tools."
