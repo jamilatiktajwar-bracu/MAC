@@ -140,6 +140,11 @@ DPKG_ADMIN_DIR="$APT_SOURCE_TMP/var/lib/dpkg"
 REQUIRED_LIVE_PACKAGES=(
   python3-gi
   gir1.2-gtk-4.0
+  gir1.2-adw-1
+  libadwaita-1-0
+  network-manager
+  network-manager-gnome
+  wpasupplicant
   pipewire-audio
   pipewire-pulse
   wireplumber

@@ -22,6 +22,7 @@ python3-gi
 gir1.2-gtk-4.0
 network-manager
 network-manager-gnome
+wpasupplicant
 # Explicit audio services and simple hardware diagnostics.
 pipewire-audio
 pipewire-pulse

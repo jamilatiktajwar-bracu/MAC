@@ -15,8 +15,17 @@ grep -Fq -- '--linux-packages linux-image' "$BUILD_SCRIPT"
 grep -Fqx 'linux-image-amd64' "$PACKAGE_LIST"
 grep -Fqx 'python3-gi' "$PACKAGE_LIST"
 grep -Fqx 'gir1.2-gtk-4.0' "$PACKAGE_LIST"
+grep -Fqx 'gir1.2-adw-1' "$PACKAGE_LIST"
+grep -Fqx 'libadwaita-1-0' "$PACKAGE_LIST"
 grep -Fq 'python3-gi' "$BUILD_SCRIPT"
 grep -Fq 'gir1.2-gtk-4.0' "$BUILD_SCRIPT"
+for package in gir1.2-adw-1 libadwaita-1-0 network-manager network-manager-gnome wpasupplicant; do
+  grep -Fq "$package" "$BUILD_SCRIPT"
+  if ! grep -Fqx "$package" "$PACKAGE_LIST"; then
+    echo "Required Notes/network runtime package missing from package list: $package" >&2
+    exit 1
+  fi
+done
 for package in pipewire-audio pipewire-pulse wireplumber alsa-utils pulseaudio-utils firmware-iwlwifi firmware-brcm80211 firmware-atheros firmware-realtek firmware-mediatek firmware-intel-sound firmware-sof-signed firmware-intel-graphics firmware-amd-graphics; do
   grep -Fqx "$package" "$PACKAGE_LIST"
 done
