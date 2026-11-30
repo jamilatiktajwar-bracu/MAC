@@ -58,7 +58,7 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 - [ ] Launcher search filters apps and shows empty state
 - [ ] Up/Down/Home/End/Enter/Escape keyboard behavior works
 - [ ] Dock and launcher can be reached and activated using keyboard only
-- [ ] Screen reader announces meaningful names for dock controls
+- [ ] Screen reader announces meaningful names for Dock controls, Notes list and rows, title field, note body editor, and New/Delete buttons
 - [ ] Launcher rows click to launch and dismiss
 - [ ] Dock repositioning reacts to monitor changes
 - [ ] Extension disable removes MAC panel/dock/launcher cleanly

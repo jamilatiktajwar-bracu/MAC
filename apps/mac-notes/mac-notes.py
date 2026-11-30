@@ -102,6 +102,9 @@ class MacNotesApplication(Adw.Application):
         sidebar.append(heading)
 
         self._list_box = Gtk.ListBox()
+        self._list_box.update_property(
+            [Gtk.AccessibleProperty.LABEL], ["Notes list"]
+        )
         self._list_box.set_selection_mode(Gtk.SelectionMode.SINGLE)
         self._list_box.add_css_class("navigation-sidebar")
         self._list_box.connect("row-selected", self._on_note_selected)
@@ -122,6 +125,9 @@ class MacNotesApplication(Adw.Application):
         editor.set_vexpand(True)
 
         self._title_entry = Gtk.Entry()
+        self._title_entry.update_property(
+            [Gtk.AccessibleProperty.LABEL], ["Note title"]
+        )
         self._title_entry.set_placeholder_text("Note title")
         self._title_entry.add_css_class("title-2")
         self._title_entry.connect("changed", self._on_content_changed)
@@ -130,6 +136,9 @@ class MacNotesApplication(Adw.Application):
         self._text_buffer = Gtk.TextBuffer()
         self._text_buffer.connect("changed", self._on_content_changed)
         text_view = Gtk.TextView(buffer=self._text_buffer)
+        text_view.update_property(
+            [Gtk.AccessibleProperty.LABEL], ["Note content"]
+        )
         text_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
         text_view.set_left_margin(6)
         text_view.set_right_margin(6)
@@ -177,6 +186,9 @@ class MacNotesApplication(Adw.Application):
             label.set_margin_bottom(10)
             label.set_margin_start(10)
             label.set_margin_end(10)
+            row.update_property(
+                [Gtk.AccessibleProperty.LABEL], [note["title"] or "Untitled"]
+            )
             row.set_child(label)
             self._list_box.append(row)
             if note["id"] == self._current_note_id:
@@ -220,6 +232,9 @@ class MacNotesApplication(Adw.Application):
                 label = row.get_child()
                 if isinstance(label, Gtk.Label):
                     label.set_text(note["title"])
+                    row.update_property(
+                        [Gtk.AccessibleProperty.LABEL], [note["title"]]
+                    )
 
     def _on_content_changed(self, *_args: object) -> None:
         if self._loading_note:
