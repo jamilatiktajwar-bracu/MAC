@@ -166,7 +166,7 @@ done
 VERIFIED_LIVE_PACKAGES="${REQUIRED_LIVE_PACKAGES[*]}"
 rm -rf "$APT_SOURCE_TMP"
 echo "Verified Debian security and updates APT sources inside live root filesystem."
-echo "Verified installed live-image packages: $VERIFIED_HARDWARE_PACKAGES"
+echo "Verified installed live-image packages: $VERIFIED_LIVE_PACKAGES"
 
 ISO="$ROOT/MAC-OS-amd64.iso"
 if [[ -f "$ROOT/binary.hybrid.iso" ]]; then
