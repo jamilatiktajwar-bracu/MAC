@@ -10,6 +10,7 @@ on:
       - "scripts/verify-iso.sh"
       - "scripts/test-verify-iso.sh"
       - "scripts/run-vm.sh"
+      - "scripts/collect-live-diagnostics.sh"
       - "scripts/validate-native.sh"
       - "shell/gnome-extension/**"
       - ".github/workflows/build-iso.yml"
