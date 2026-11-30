@@ -64,6 +64,10 @@ export QEMU_SMOKE_FIRMWARES="bios uefi" QEMU_SYSTEM_X86_64="$TMP/bin/qemu-system
 bash "$SCRIPT" "$TMP/test.iso" >/dev/null
 test -s "$TMP/output/mac-qemu-bios.png"
 test -s "$TMP/output/mac-qemu-uefi.png"
+grep -Eiq "(^|[^[:alnum:]])mac([^[:alnum:]]|$)" "$TMP/output/mac-qemu-bios.ocr.txt"
+grep -Eiq "(^|[^[:alnum:]])activities([^[:alnum:]]|$)" "$TMP/output/mac-qemu-bios.ocr.txt"
+grep -Eiq "(^|[^[:alnum:]])mac([^[:alnum:]]|$)" "$TMP/output/mac-qemu-uefi.ocr.txt"
+grep -Eiq "(^|[^[:alnum:]])activities([^[:alnum:]]|$)" "$TMP/output/mac-qemu-uefi.ocr.txt"
 python3 - "$TMP/output/mac-qemu-bios.png" "$TMP/output/mac-qemu-uefi.png" <<'PY'
 import struct
 import sys

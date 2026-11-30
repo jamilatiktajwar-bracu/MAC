@@ -49,6 +49,7 @@ run_firmware() {
     screenshot="$out_dir/mac-qemu-${firmware}.png"
     ocr_report="$out_dir/mac-qemu-${firmware}.ocr.txt"
     qemu_log="$out_dir/mac-qemu-${firmware}.log"
+    rm -f "$screenshot" "$ocr_report" "$qemu_log"
     vars_copy=""
     cleanup() {
       if [[ -n "${qemu_pid:-}" ]] && kill -0 "$qemu_pid" 2>/dev/null; then
@@ -89,16 +90,57 @@ run_firmware() {
           python3 - "$screenshot" <<'PY'
 import struct
 import sys
+import zlib
 
 path = sys.argv[1]
-with open(path, "rb") as image:
-    header = image.read(24)
-if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
+data = open(path, "rb").read()
+if not data.startswith(b"\x89PNG\r\n\x1a\n"):
     raise SystemExit(f"QEMU screenshot is not a valid PNG: {path}")
-width, height = struct.unpack(">II", header[16:24])
+
+offset = 8
+width = height = 0
+seen_ihdr = seen_idat = seen_iend = False
+compressed = bytearray()
+while offset < len(data):
+    if offset + 12 > len(data):
+        raise SystemExit(f"Truncated PNG chunk in QEMU screenshot: {path}")
+    length = struct.unpack(">I", data[offset:offset + 4])[0]
+    kind = data[offset + 4:offset + 8]
+    end = offset + 12 + length
+    if end > len(data):
+        raise SystemExit(f"Truncated PNG payload in QEMU screenshot: {path}")
+    payload = data[offset + 8:offset + 8 + length]
+    expected_crc = struct.unpack(">I", data[offset + 8 + length:end])[0]
+    actual_crc = zlib.crc32(kind + payload) & 0xffffffff
+    if actual_crc != expected_crc:
+        raise SystemExit(f"PNG CRC mismatch in {kind!r}: {path}")
+    if not seen_ihdr:
+        if kind != b"IHDR" or length != 13:
+            raise SystemExit(f"PNG screenshot has no valid leading IHDR: {path}")
+        width, height = struct.unpack(">II", payload[:8])
+        seen_ihdr = True
+    elif kind == b"IHDR":
+        raise SystemExit(f"PNG screenshot contains duplicate IHDR: {path}")
+    if kind == b"IDAT":
+        seen_idat = True
+        compressed.extend(payload)
+    if kind == b"IEND":
+        if length != 0:
+            raise SystemExit(f"PNG screenshot has an invalid IEND chunk: {path}")
+        seen_iend = True
+        offset = end
+        break
+    offset = end
+
+if not (seen_ihdr and seen_idat and seen_iend) or offset != len(data):
+    raise SystemExit(f"PNG screenshot is incomplete or has trailing data: {path}")
+try:
+    zlib.decompress(compressed)
+except zlib.error as error:
+    raise SystemExit(f"PNG image-data stream is corrupt: {path}: {error}")
 if width < 1024 or height < 600:
     raise SystemExit(f"QEMU screenshot is unexpectedly small ({width}x{height}): {path}")
-print(f"Validated QEMU screenshot PNG: {width}x{height}")
+print(f"Validated complete QEMU screenshot PNG: {width}x{height} (chunk CRCs and image data OK)")
 PY
           ocr_text="$(tesseract "$screenshot" stdout 2>/dev/null || true)"
           printf '%s\n' "$ocr_text" > "$ocr_report"
