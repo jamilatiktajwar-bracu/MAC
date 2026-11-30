@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix="mac-notes-gtk-smoke-") as temp_home:
                 raise RuntimeError("MAC Notes did not create its accessible list/status UI.")
 
             accelerators = app.get_accels_for_action("app.new-note")
-            if "<Primary>n" not in accelerators:
+            if not any(accel in {"<Primary>n", "<Control>n"} for accel in accelerators):
                 raise RuntimeError(f"Ctrl+N accelerator was not registered: {accelerators!r}")
 
             action = app.lookup_action("new-note")
