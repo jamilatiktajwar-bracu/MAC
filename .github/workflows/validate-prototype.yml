@@ -19,6 +19,8 @@ on:
       - "scripts/collect-live-diagnostics.sh"
       - "scripts/run-qemu-smoke.sh"
       - "scripts/test-qemu-smoke.sh"
+      - "scripts/qemu-send-key.py"
+      - "scripts/test-qemu-send-key.py"
       - "scripts/validate-native.sh"
       - "config/includes.chroot/usr/share/applications/mac-desktop-settings.desktop"
       - "config/includes.chroot/usr/share/icons/hicolor/scalable/apps/mac-desktop-settings.svg"

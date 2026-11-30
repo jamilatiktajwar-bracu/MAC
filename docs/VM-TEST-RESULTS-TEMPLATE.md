@@ -23,12 +23,12 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Not tested | The dependent QEMU BIOS/UEFI graphical job for this exact build is still running; keep Not tested until its evidence artifact is uploaded and reviewed. |
-| QEMU | UEFI / OVMF | Not tested | This older artifact predates the automated QEMU live-boot job; do not transfer evidence from a later ISO build. |
+| QEMU | BIOS | Fail | Run [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466) reached the Debian ISOLINUX menu but the smoke harness did not send Enter; desktop was not reached. This is a harness failure, not proof of a kernel/desktop failure. Evidence: [QEMU logs/screenshots](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466/artifacts/15351879612). |
+| QEMU | UEFI / OVMF | Not tested | BIOS timed out first, so the workflow did not proceed to UEFI. Retest with the QMP boot-menu key fix. |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
 
-A successful El Torito catalog check confirms that boot entries exist in the image. It does not prove that firmware can boot the image or reach the desktop. The QEMU workflow must complete and its screenshot/OCR evidence must be reviewed before updating the QEMU rows from Not tested. Even a successful QEMU smoke test does not validate VirtualBox.
+A successful El Torito catalog check confirms that boot entries exist in the image. It does not prove that firmware can boot the image or reach the desktop. The QEMU workflow must complete and its screenshot/OCR evidence must be reviewed before updating rows; a boot-menu interaction failure must be recorded separately from a guest kernel/desktop failure. Even a successful QEMU smoke test does not validate VirtualBox.
 
 ## Desktop and device checks
 

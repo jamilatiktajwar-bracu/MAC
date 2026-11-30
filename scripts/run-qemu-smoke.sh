@@ -7,6 +7,8 @@ OUTPUT_DIR="${QEMU_SMOKE_OUTPUT_DIR:-$ROOT/qemu-smoke-evidence}"
 TIMEOUT_SECONDS="${QEMU_SMOKE_TIMEOUT_SECONDS:-480}"
 INTERVAL_SECONDS="${QEMU_SMOKE_INTERVAL_SECONDS:-15}"
 MIN_BOOT_SECONDS="${QEMU_SMOKE_MIN_BOOT_SECONDS:-90}"
+BOOT_MENU_DELAY_SECONDS="${QEMU_SMOKE_BOOT_MENU_DELAY_SECONDS:-8}"
+BOOT_MENU_KEY="${QEMU_SMOKE_BOOT_MENU_KEY:-1}"
 KVM_DEVICE="${QEMU_KVM_DEVICE_PATH:-/dev/kvm}"
 FIRMWARE_MODES="${QEMU_SMOKE_FIRMWARES:-bios uefi}"
 if [[ ! -s "$ISO" ]]; then echo "ISO missing or empty: $ISO" >&2; exit 1; fi
@@ -14,8 +16,14 @@ for tool in xvfb-run ffmpeg tesseract python3; do
   command -v "$tool" >/dev/null 2>&1 || { echo "Missing QEMU smoke-test tool: $tool" >&2; exit 1; }
 done
 command -v "$QEMU_BIN" >/dev/null 2>&1 || { echo "QEMU binary not found: $QEMU_BIN" >&2; exit 1; }
-if ! [[ "$TIMEOUT_SECONDS" =~ ^[0-9]+$ && "$INTERVAL_SECONDS" =~ ^[1-9][0-9]*$ && "$MIN_BOOT_SECONDS" =~ ^[0-9]+$ ]]; then
-  echo "QEMU smoke timeout/interval values must be integer seconds." >&2; exit 1
+if ! [[ "$TIMEOUT_SECONDS" =~ ^[0-9]+$ && "$INTERVAL_SECONDS" =~ ^[1-9][0-9]*$ && "$MIN_BOOT_SECONDS" =~ ^[0-9]+$ && "$BOOT_MENU_DELAY_SECONDS" =~ ^[0-9]+$ ]]; then
+  echo "QEMU smoke timeout/interval/boot-menu values must be integer seconds." >&2; exit 1
+fi
+if [[ "$BOOT_MENU_KEY" != "0" && "$BOOT_MENU_KEY" != "1" ]]; then
+  echo "QEMU_SMOKE_BOOT_MENU_KEY must be 0 or 1." >&2; exit 1
+fi
+if (( BOOT_MENU_DELAY_SECONDS > TIMEOUT_SECONDS )); then
+  echo "QEMU boot-menu key delay must not exceed the total smoke timeout." >&2; exit 1
 fi
 mkdir -p "$OUTPUT_DIR"
 find_ovmf() {
@@ -44,12 +52,14 @@ run_firmware() {
     set -euo pipefail
     iso="$1"; firmware="$2"; qemu_bin="$3"; out_dir="$4"
     timeout_seconds="$5"; interval_seconds="$6"; min_boot_seconds="$7"
-    ovmf_code="$8"; ovmf_vars="$9"; kvm_device="${10}"
+    ovmf_code="$8"; ovmf_vars="$9"; kvm_device="${10}"; boot_menu_delay="${11}"; boot_menu_key="${12}"; qmp_helper="${13}"
     mkdir -p "$out_dir"
     screenshot="$out_dir/mac-qemu-${firmware}.png"
     ocr_report="$out_dir/mac-qemu-${firmware}.ocr.txt"
     qemu_log="$out_dir/mac-qemu-${firmware}.log"
     rm -f "$screenshot" "$ocr_report" "$qemu_log"
+    qmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/mac-qemu-qmp.XXXXXX")"
+    qmp_socket="$qmp_dir/monitor.sock"
     vars_copy=""
     cleanup() {
       if [[ -n "${qemu_pid:-}" ]] && kill -0 "$qemu_pid" 2>/dev/null; then
@@ -57,6 +67,7 @@ run_firmware() {
         wait "$qemu_pid" 2>/dev/null || true
       fi
       if [[ -n "$vars_copy" ]]; then rm -f "$vars_copy"; fi
+      if [[ -n "$qmp_dir" ]]; then rm -rf "$qmp_dir"; fi
     }
     trap cleanup EXIT
     qemu_args=()
@@ -75,10 +86,23 @@ run_firmware() {
       -cdrom "$iso" -boot d -vga virtio \
       -nic user,model=virtio-net-pci \
       -display gtk,full-screen=on,gl=off \
+      -qmp "unix:$qmp_socket,server=on,wait=off" \
       -monitor none -serial none -no-reboot \
       >>"$qemu_log" 2>&1 &
     qemu_pid=$!
     elapsed=0; desktop_seen=0
+    if [[ "$boot_menu_key" == "1" ]]; then
+      sleep "$boot_menu_delay"
+      if ! kill -0 "$qemu_pid" 2>/dev/null; then
+        echo "QEMU exited before the live boot menu could be confirmed ($firmware)." >&2
+        cat "$qemu_log" >&2; exit 1
+      fi
+      if ! python3 "$qmp_helper" "$qmp_socket" ret >>"$qemu_log" 2>&1; then
+        echo "Could not send Enter to the QEMU live boot menu ($firmware)." >&2
+        cat "$qemu_log" >&2; exit 1
+      fi
+      elapsed="$boot_menu_delay"
+    fi
     while (( elapsed <= timeout_seconds )); do
       if ! kill -0 "$qemu_pid" 2>/dev/null; then
         echo "QEMU exited before MAC desktop branding was detected ($firmware)." >&2
@@ -158,7 +182,7 @@ PY
       echo "Last OCR output:" >&2; cat "$ocr_report" >&2 2>/dev/null || true
       echo "QEMU log:" >&2; cat "$qemu_log" >&2; exit 1
     fi
-  ' _ "$ISO" "$firmware" "$QEMU_BIN" "$OUTPUT_DIR" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$MIN_BOOT_SECONDS" "$code" "$vars" "$KVM_DEVICE"
+  ' _ "$ISO" "$firmware" "$QEMU_BIN" "$OUTPUT_DIR" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$MIN_BOOT_SECONDS" "$code" "$vars" "$KVM_DEVICE" "$BOOT_MENU_DELAY_SECONDS" "$BOOT_MENU_KEY" "$ROOT/scripts/qemu-send-key.py"
 }
 for firmware in $FIRMWARE_MODES; do
   case "$firmware" in bios|uefi) run_firmware "$firmware" ;; *) echo "Unsupported firmware mode: $firmware" >&2; exit 2 ;; esac

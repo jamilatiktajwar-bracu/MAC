@@ -59,6 +59,8 @@ export QEMU_ARGUMENT_LOG="$TMP/qemu-arguments.log"
 export OVMF_CODE_PATH="$TMP/ovmf/code.fd" OVMF_VARS_PATH="$TMP/ovmf/vars.fd"
 export QEMU_SMOKE_OUTPUT_DIR="$TMP/output" QEMU_SMOKE_TIMEOUT_SECONDS=2
 export QEMU_KVM_DEVICE_PATH="$TMP/no-kvm-device"
+export QEMU_SMOKE_BOOT_MENU_KEY=0
+export QEMU_SMOKE_BOOT_MENU_DELAY_SECONDS=0
 export QEMU_SMOKE_INTERVAL_SECONDS=1 QEMU_SMOKE_MIN_BOOT_SECONDS=0
 export QEMU_SMOKE_FIRMWARES="bios uefi" QEMU_SYSTEM_X86_64="$TMP/bin/qemu-system-x86_64"
 bash "$SCRIPT" "$TMP/test.iso" >/dev/null
@@ -136,4 +138,6 @@ if ! grep -Fq "Timed out waiting for visible MAC desktop branding" "$TMP/splash-
   exit 1
 fi
 
-echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF, valid PNG, TCG/KVM paths, and desktop/splash OCR cases)."
+python3 "$ROOT/scripts/test-qemu-send-key.py"
+
+echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF, valid PNG, TCG/KVM paths, desktop/splash OCR, and QMP Enter injection)."
