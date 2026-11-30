@@ -145,6 +145,8 @@ REQUIRED_LIVE_PACKAGES=(
   network-manager
   network-manager-gnome
   wpasupplicant
+  pciutils
+  mesa-utils
   pipewire-audio
   pipewire-pulse
   wireplumber

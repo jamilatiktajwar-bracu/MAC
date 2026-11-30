@@ -68,7 +68,7 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 
 ## Diagnostics
 
-Run the non-invasive collector from the live desktop. It records boot mode, OS/GNOME version, extension state, Notes storage permissions, audio/network/graphics status, firmware errors, suspend capabilities, and recent warnings. It does not perform destructive or interactive tests.
+Run the non-invasive collector from the live desktop. It records boot mode, OS/GNOME version, extension state, Notes storage permissions, audio/network/graphics status, firmware errors, suspend capabilities, and recent warnings. The image includes `pciutils` and `mesa-utils` for PCI device (`lspci`) and OpenGL renderer (`glxinfo`) inspection. It does not perform destructive or interactive tests.
 
 ```bash
 mac-diagnostics

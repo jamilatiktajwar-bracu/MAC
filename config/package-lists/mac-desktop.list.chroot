@@ -29,6 +29,9 @@ pipewire-pulse
 wireplumber
 alsa-utils
 pulseaudio-utils
+# PCI and Mesa diagnostics used by mac-diagnostics (lspci, glxinfo).
+pciutils
+mesa-utils
 # Common Wi-Fi, graphics, and Intel audio firmware; hardware support varies.
 firmware-iwlwifi
 firmware-brcm80211
