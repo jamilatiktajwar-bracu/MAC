@@ -41,6 +41,11 @@ class MacNotesApplication(Adw.Application):
         self._text_buffer: Gtk.TextBuffer | None = None
         self._status_label: Gtk.Label | None = None
 
+        new_note_action = Gio.SimpleAction.new("new-note", None)
+        new_note_action.connect("activate", self._on_new_note_action)
+        self.add_action(new_note_action)
+        self.set_accels_for_action("app.new-note", ["<Primary>n"])
+
     def do_activate(self) -> None:
         if self._window is not None:
             self._window.present()
@@ -62,12 +67,18 @@ class MacNotesApplication(Adw.Application):
         header = Adw.HeaderBar()
         header.set_title_widget(Gtk.Label(label="MAC Notes", css_classes=["title"]))
         new_button = Gtk.Button.new_from_icon_name("list-add-symbolic")
-        new_button.set_tooltip_text("Create a new note")
-        new_button.connect("clicked", lambda _button: self._create_note())
+        new_button.set_tooltip_text("Create a new note (Ctrl+N)")
+        new_button.update_property(
+            [Gtk.AccessibleProperty.LABEL], ["Create a new note"]
+        )
+        new_button.set_action_name("app.new-note")
         header.pack_start(new_button)
 
         self._delete_button = Gtk.Button.new_from_icon_name("user-trash-symbolic")
         self._delete_button.set_tooltip_text("Delete selected note")
+        self._delete_button.update_property(
+            [Gtk.AccessibleProperty.LABEL], ["Delete selected note"]
+        )
         self._delete_button.connect("clicked", lambda _button: self._confirm_delete())
         header.pack_end(self._delete_button)
 
@@ -239,6 +250,11 @@ class MacNotesApplication(Adw.Application):
             return
         if self._status_label is not None:
             self._status_label.set_text("Saved")
+
+    def _on_new_note_action(
+        self, _action: Gio.SimpleAction, _parameter: object | None
+    ) -> None:
+        self._create_note()
 
     def _create_note(self) -> None:
         self._save_now()

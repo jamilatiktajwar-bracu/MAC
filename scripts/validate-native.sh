@@ -31,6 +31,10 @@ node --input-type=module --check < "$EXT/prefs.js"
 bash -n "$ROOT/scripts/run-vm.sh"
 python3 -m json.tool "$EXT/metadata.json" >/dev/null
 PYTHONPYCACHEPREFIX="$TMP/pycache" python3 -m py_compile "$NOTES_SOURCE/mac-notes.py" "$NOTES_SOURCE/notes_storage.py"
+grep -Fq 'self.set_accels_for_action("app.new-note", ["<Primary>n"])' "$NOTES_SOURCE/mac-notes.py"
+grep -Fq 'Gtk.AccessibleProperty.LABEL' "$NOTES_SOURCE/mac-notes.py"
+grep -Fq 'Create a new note' "$NOTES_SOURCE/mac-notes.py"
+grep -Fq 'Delete selected note' "$NOTES_SOURCE/mac-notes.py"
 PYTHONPATH="$NOTES_SOURCE" python3 -m unittest discover -s "$NOTES_SOURCE" -p 'test_notes_storage.py' -v
 cmp "$NOTES_SOURCE/mac-notes.py" "$NOTES_PACKAGE/usr/bin/mac-notes"
 cmp "$NOTES_SOURCE/notes_storage.py" "$NOTES_PACKAGE/usr/lib/mac-os-notes/notes_storage.py"

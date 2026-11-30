@@ -8,6 +8,8 @@ MAC Notes is a native GTK4/libadwaita note-taking application for the Debian GNO
 - Editable note titles and text.
 - Autosaves after a short pause and saves again when the window closes.
 - Confirms before deleting a note.
+- Creates a note with the standard `Ctrl+N` (`<Primary>+N`) shortcut.
+- Gives icon-only toolbar buttons explicit screen-reader labels.
 - Stores notes under `~/.local/share/mac-os/notes.json`, using an atomic replace, a private data directory, and owner-only file permissions.
 - No account, network service, telemetry, or cloud sync is required.
 
