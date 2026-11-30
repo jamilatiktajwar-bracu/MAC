@@ -137,8 +137,11 @@ jobs:
           iso = pathlib.Path("dist/MAC-OS-amd64.iso")
           print("## QEMU live-boot evidence")
           if iso.is_file():
-              digest = hashlib.sha256(iso.read_bytes()).hexdigest()
-              print(f"- Tested ISO SHA-256: `{digest}`")
+              digest = hashlib.sha256()
+              with iso.open("rb") as source:
+                  for block in iter(lambda: source.read(8 * 1024 * 1024), b""):
+                      digest.update(block)
+              print(f"- Tested ISO SHA-256: `{digest.hexdigest()}`")
           else:
               print("- Tested ISO: unavailable (download/build did not complete)")
           print("| Firmware | Screenshot | Dimensions | MAC OCR marker | Evidence log |")
