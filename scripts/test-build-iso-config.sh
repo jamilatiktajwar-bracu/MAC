@@ -19,7 +19,7 @@ grep -Fqx 'gir1.2-adw-1' "$PACKAGE_LIST"
 grep -Fqx 'libadwaita-1-0' "$PACKAGE_LIST"
 grep -Fq 'python3-gi' "$BUILD_SCRIPT"
 grep -Fq 'gir1.2-gtk-4.0' "$BUILD_SCRIPT"
-for package in gir1.2-adw-1 libadwaita-1-0 network-manager network-manager-gnome wpasupplicant pciutils mesa-utils; do
+for package in gir1.2-adw-1 libadwaita-1-0 network-manager network-manager-gnome wpasupplicant pciutils mesa-utils at-spi2-core orca speech-dispatcher speech-dispatcher-espeak-ng; do
   grep -Fq "$package" "$BUILD_SCRIPT"
   if ! grep -Fqx "$package" "$PACKAGE_LIST"; then
     echo "Required Notes/network runtime package missing from package list: $package" >&2

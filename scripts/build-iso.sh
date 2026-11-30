@@ -147,6 +147,10 @@ REQUIRED_LIVE_PACKAGES=(
   wpasupplicant
   pciutils
   mesa-utils
+  at-spi2-core
+  orca
+  speech-dispatcher
+  speech-dispatcher-espeak-ng
   pipewire-audio
   pipewire-pulse
   wireplumber

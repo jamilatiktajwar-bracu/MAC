@@ -32,6 +32,11 @@ pulseaudio-utils
 # PCI and Mesa diagnostics used by mac-diagnostics (lspci, glxinfo).
 pciutils
 mesa-utils
+# Screen-reader and AT-SPI runtime, including a speech output backend.
+at-spi2-core
+orca
+speech-dispatcher
+speech-dispatcher-espeak-ng
 # Common Wi-Fi, graphics, and Intel audio firmware; hardware support varies.
 firmware-iwlwifi
 firmware-brcm80211
