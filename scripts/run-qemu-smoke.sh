@@ -7,9 +7,10 @@ OUTPUT_DIR="${QEMU_SMOKE_OUTPUT_DIR:-$ROOT/qemu-smoke-evidence}"
 TIMEOUT_SECONDS="${QEMU_SMOKE_TIMEOUT_SECONDS:-480}"
 INTERVAL_SECONDS="${QEMU_SMOKE_INTERVAL_SECONDS:-15}"
 MIN_BOOT_SECONDS="${QEMU_SMOKE_MIN_BOOT_SECONDS:-90}"
+KVM_DEVICE="${QEMU_KVM_DEVICE_PATH:-/dev/kvm}"
 FIRMWARE_MODES="${QEMU_SMOKE_FIRMWARES:-bios uefi}"
 if [[ ! -s "$ISO" ]]; then echo "ISO missing or empty: $ISO" >&2; exit 1; fi
-for tool in xvfb-run ffmpeg tesseract; do
+for tool in xvfb-run ffmpeg tesseract python3; do
   command -v "$tool" >/dev/null 2>&1 || { echo "Missing QEMU smoke-test tool: $tool" >&2; exit 1; }
 done
 command -v "$QEMU_BIN" >/dev/null 2>&1 || { echo "QEMU binary not found: $QEMU_BIN" >&2; exit 1; }
@@ -43,7 +44,7 @@ run_firmware() {
     set -euo pipefail
     iso="$1"; firmware="$2"; qemu_bin="$3"; out_dir="$4"
     timeout_seconds="$5"; interval_seconds="$6"; min_boot_seconds="$7"
-    ovmf_code="$8"; ovmf_vars="$9"
+    ovmf_code="$8"; ovmf_vars="$9"; kvm_device="${10}"
     mkdir -p "$out_dir"
     screenshot="$out_dir/mac-qemu-${firmware}.png"
     ocr_report="$out_dir/mac-qemu-${firmware}.ocr.txt"
@@ -58,7 +59,7 @@ run_firmware() {
     }
     trap cleanup EXIT
     qemu_args=()
-    if [[ -e /dev/kvm && -r /dev/kvm && -w /dev/kvm ]]; then
+    if [[ -e "$kvm_device" && -r "$kvm_device" && -w "$kvm_device" ]]; then
       qemu_args+=(-enable-kvm); echo "Acceleration: KVM" > "$qemu_log"
     else
       qemu_args+=(-accel tcg,thread=multi); echo "Acceleration: TCG" > "$qemu_log"
@@ -85,6 +86,20 @@ run_firmware() {
       if (( elapsed >= min_boot_seconds )); then
         if ffmpeg -nostdin -hide_banner -loglevel error -y -f x11grab \
           -video_size 1280x800 -i "$DISPLAY" -frames:v 1 "$screenshot" >/dev/null 2>&1 && [[ -s "$screenshot" ]]; then
+          python3 - "$screenshot" <<'PY'
+import struct
+import sys
+
+path = sys.argv[1]
+with open(path, "rb") as image:
+    header = image.read(24)
+if len(header) != 24 or header[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or header[12:16] != b"IHDR":
+    raise SystemExit(f"QEMU screenshot is not a valid PNG: {path}")
+width, height = struct.unpack(">II", header[16:24])
+if width < 1024 or height < 600:
+    raise SystemExit(f"QEMU screenshot is unexpectedly small ({width}x{height}): {path}")
+print(f"Validated QEMU screenshot PNG: {width}x{height}")
+PY
           ocr_text="$(tesseract "$screenshot" stdout 2>/dev/null || true)"
           printf '%s\n' "$ocr_text" > "$ocr_report"
           if grep -Eiq "(^|[^[:alnum:]])mac([^[:alnum:]]|$)" <<<"$ocr_text"; then
@@ -101,7 +116,7 @@ run_firmware() {
       echo "Last OCR output:" >&2; cat "$ocr_report" >&2 2>/dev/null || true
       echo "QEMU log:" >&2; cat "$qemu_log" >&2; exit 1
     fi
-  ' _ "$ISO" "$firmware" "$QEMU_BIN" "$OUTPUT_DIR" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$MIN_BOOT_SECONDS" "$code" "$vars"
+  ' _ "$ISO" "$firmware" "$QEMU_BIN" "$OUTPUT_DIR" "$TIMEOUT_SECONDS" "$INTERVAL_SECONDS" "$MIN_BOOT_SECONDS" "$code" "$vars" "$KVM_DEVICE"
 }
 for firmware in $FIRMWARE_MODES; do
   case "$firmware" in bios|uefi) run_firmware "$firmware" ;; *) echo "Unsupported firmware mode: $firmware" >&2; exit 2 ;; esac

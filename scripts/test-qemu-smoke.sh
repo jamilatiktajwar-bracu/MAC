@@ -27,7 +27,26 @@ MOCK_QEMU
 cat > "$TMP/bin/ffmpeg" <<'MOCK_FFMPEG'
 #!/usr/bin/env bash
 set -euo pipefail
-printf 'mock PNG payload\n' > "${@: -1}"
+python3 - "${@: -1}" <<'PY'
+import struct
+import sys
+import zlib
+
+width, height = 1280, 800
+def chunk(kind, payload):
+    body = kind + payload
+    return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body) & 0xffffffff)
+
+row = b"\\x00" + (b"\\x30\\x50\\x70" * width)
+png = (
+    b"\\x89PNG\\r\\n\\x1a\\n"
+    + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+    + chunk(b"IDAT", zlib.compress(row * height))
+    + chunk(b"IEND", b"")
+)
+with open(sys.argv[1], "wb") as output:
+    output.write(png)
+PY
 MOCK_FFMPEG
 cat > "$TMP/bin/tesseract" <<'MOCK_TESSERACT'
 #!/usr/bin/env bash
@@ -39,11 +58,27 @@ export PATH="$TMP/bin:$PATH"
 export QEMU_ARGUMENT_LOG="$TMP/qemu-arguments.log"
 export OVMF_CODE_PATH="$TMP/ovmf/code.fd" OVMF_VARS_PATH="$TMP/ovmf/vars.fd"
 export QEMU_SMOKE_OUTPUT_DIR="$TMP/output" QEMU_SMOKE_TIMEOUT_SECONDS=2
+export QEMU_KVM_DEVICE_PATH="$TMP/no-kvm-device"
 export QEMU_SMOKE_INTERVAL_SECONDS=1 QEMU_SMOKE_MIN_BOOT_SECONDS=0
 export QEMU_SMOKE_FIRMWARES="bios uefi" QEMU_SYSTEM_X86_64="$TMP/bin/qemu-system-x86_64"
 bash "$SCRIPT" "$TMP/test.iso" >/dev/null
 test -s "$TMP/output/mac-qemu-bios.png"
 test -s "$TMP/output/mac-qemu-uefi.png"
+python3 - "$TMP/output/mac-qemu-bios.png" "$TMP/output/mac-qemu-uefi.png" <<'PY'
+import struct
+import sys
+for path in sys.argv[1:]:
+    with open(path, "rb") as image:
+        header = image.read(24)
+    assert header[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"invalid PNG signature: {path}"
+    width, height = struct.unpack(">II", header[16:24])
+    assert (width, height) == (1280, 800), f"unexpected screenshot dimensions: {path}: {width}x{height}"
+PY
+if ! grep -Fq -- '-accel tcg,thread=multi' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU harness did not select the TCG fallback when KVM was unavailable." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
 if ! grep -Fq -- '-boot d' "$QEMU_ARGUMENT_LOG"; then
   echo "QEMU harness did not boot the test ISO from the virtual optical drive." >&2
   cat "$QEMU_ARGUMENT_LOG" >&2
@@ -59,4 +94,30 @@ if ! grep -Fq -- '-drive if=pflash,format=raw,file=' "$QEMU_ARGUMENT_LOG" || ! g
   cat "$QEMU_ARGUMENT_LOG" >&2
   exit 1
 fi
-echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF arguments, screenshot and OCR detection)."
+# Exercise the KVM branch with a readable/writable test device.
+touch "$TMP/kvm-device"
+export QEMU_KVM_DEVICE_PATH="$TMP/kvm-device"
+export QEMU_SMOKE_FIRMWARES="bios"
+bash "$SCRIPT" "$TMP/test.iso" >/dev/null
+if ! grep -Fq -- '-enable-kvm' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU harness did not enable KVM when the configured device was accessible." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
+
+# A screenshot without the MAC marker must be treated as a failed visual boot.
+export MOCK_OCR_TEXT="No desktop branding detected"
+export QEMU_KVM_DEVICE_PATH="$TMP/no-kvm-device"
+export QEMU_SMOKE_TIMEOUT_SECONDS=0
+export QEMU_SMOKE_FIRMWARES="bios"
+if bash "$SCRIPT" "$TMP/test.iso" >"$TMP/negative-ocr.log" 2>&1; then
+  echo "QEMU harness incorrectly accepted a screenshot without MAC branding." >&2
+  exit 1
+fi
+if ! grep -Fq "Timed out waiting for visible MAC desktop branding" "$TMP/negative-ocr.log"; then
+  echo "QEMU harness failed for an unexpected reason in the negative OCR test." >&2
+  cat "$TMP/negative-ocr.log" >&2
+  exit 1
+fi
+
+echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF, valid PNG, TCG/KVM paths and negative OCR detection)."

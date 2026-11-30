@@ -124,6 +124,44 @@ jobs:
       - name: Boot live ISO with BIOS and UEFI firmware
         run: bash scripts/run-qemu-smoke.sh dist/MAC-OS-amd64.iso
 
+      - name: Summarize QEMU live-boot evidence
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import hashlib
+          import pathlib
+          import re
+          import struct
+
+          root = pathlib.Path("qemu-smoke-evidence")
+          iso = pathlib.Path("dist/MAC-OS-amd64.iso")
+          print("## QEMU live-boot evidence")
+          if iso.is_file():
+              digest = hashlib.sha256(iso.read_bytes()).hexdigest()
+              print(f"- Tested ISO SHA-256: `{digest}`")
+          else:
+              print("- Tested ISO: unavailable (download/build did not complete)")
+          print("| Firmware | Screenshot | Dimensions | MAC OCR marker | Evidence log |")
+          print("|---|---|---:|---|---|")
+          for mode in ("bios", "uefi"):
+              image = root / f"mac-qemu-{mode}.png"
+              ocr = root / f"mac-qemu-{mode}.ocr.txt"
+              log = root / f"mac-qemu-{mode}.log"
+              dimensions = "missing"
+              valid_png = False
+              if image.is_file():
+                  try:
+                      header = image.read_bytes()[:24]
+                      if len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR":
+                          width, height = struct.unpack(">II", header[16:24])
+                          dimensions = f"{width}x{height}"
+                          valid_png = width >= 1024 and height >= 600
+                  except OSError:
+                      pass
+              marker = bool(ocr.is_file() and re.search(r"(^|[^A-Za-z0-9])MAC([^A-Za-z0-9]|$)", ocr.read_text(errors="replace"), re.I))
+              print(f"| {mode.upper()} | {'valid' if valid_png else 'missing/invalid'} | {dimensions} | {'detected' if marker else 'not detected'} | {'present' if log.is_file() else 'missing'} |")
+          PY
+
       - name: Upload QEMU screenshots and boot evidence
         if: always()
         uses: actions/upload-artifact@v4
