@@ -15,9 +15,8 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 | QEMU version | |
 | VirtualBox version | |
 | GNOME Shell version (guest) | |
-| Current verified ISO SHA-256 | `f1d901d8d50cdc455e9b163218741f4d1e10a2b19e1297a1aafa76e9012a0146` |
-| ISO build workflow | [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083) |
-| ISO build commit | `0802265` |
+| ISO artifact URL / Actions run | |
+| ISO artifact expiry date | |
 
 ## Firmware and live boot
 
@@ -45,7 +44,11 @@ A successful El Torito catalog check confirms that boot entries exist in the ima
 | Launcher search and keyboard navigation | Not tested | |
 | Files, Web, Settings, Terminal, Text Editor | Not tested | |
 | Native MAC Notes launch, multi-note editing and autosave | Not tested | |
+| MAC Notes Ctrl+N shortcut | Not tested | |
+| MAC Notes New/Delete screen-reader labels | Not tested | |
 | MAC Notes delete confirmation and local file permissions | Not tested | |
+| Files Home/Downloads menu shortcuts | Not tested | |
+| Native MAC Desktop Settings opens and saves preferences | Not tested | |
 | PipeWire / WirePlumber session services | Not tested | |
 | Audio output | Not tested | |
 | Microphone input | Not tested | |
