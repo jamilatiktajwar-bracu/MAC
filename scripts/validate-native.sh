@@ -31,6 +31,11 @@ node --input-type=module --check < "$EXT/prefs.js"
 bash -n "$ROOT/scripts/run-vm.sh"
 bash -n "$ROOT/scripts/collect-live-diagnostics.sh"
 cmp "$ROOT/scripts/collect-live-diagnostics.sh" "$NOTES_PACKAGE/usr/bin/mac-diagnostics"
+DIAGNOSTICS_REPORT="$TMP/mac-live-diagnostics.txt"
+HOME="$TMP" bash "$ROOT/scripts/collect-live-diagnostics.sh" "$DIAGNOSTICS_REPORT" >/dev/null
+test -s "$DIAGNOSTICS_REPORT"
+test "$(stat -c %a "$DIAGNOSTICS_REPORT")" = "600"
+grep -Fq 'Manual checks still required' "$DIAGNOSTICS_REPORT"
 python3 -m json.tool "$EXT/metadata.json" >/dev/null
 PYTHONPYCACHEPREFIX="$TMP/pycache" python3 -m py_compile "$NOTES_SOURCE/mac-notes.py" "$NOTES_SOURCE/notes_storage.py"
 grep -Fq 'self.set_accels_for_action("app.new-note", ["<Primary>n"])' "$NOTES_SOURCE/mac-notes.py"
