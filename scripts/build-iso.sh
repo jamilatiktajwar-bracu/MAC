@@ -113,9 +113,9 @@ if [[ ! -s "$LIVE_ROOTFS" ]]; then
   exit 1
 fi
 APT_SOURCE_TMP="$(mktemp -d)"
-if ! unsquashfs -f -d "$APT_SOURCE_TMP" "$LIVE_ROOTFS" etc/apt >/dev/null; then
+if ! unsquashfs -f -d "$APT_SOURCE_TMP" "$LIVE_ROOTFS" etc/apt var/lib/dpkg/status >/dev/null; then
   rm -rf "$APT_SOURCE_TMP"
-  echo "Could not inspect APT source files inside the live root filesystem." >&2
+  echo "Could not inspect APT sources and installed-package database inside the live root filesystem." >&2
   exit 1
 fi
 LIVE_APT_SOURCE_DIR="$APT_SOURCE_TMP/etc/apt"
@@ -134,8 +134,37 @@ if ! grep -R -Fq 'trixie-updates' "$LIVE_APT_SOURCE_DIR"; then
   echo "The live image does not contain the Debian trixie-updates source." >&2
   exit 1
 fi
+# Verify critical desktop and hardware packages against the actual live image's
+# dpkg database. This catches packages listed in config but absent after build.
+DPKG_ADMIN_DIR="$APT_SOURCE_TMP/var/lib/dpkg"
+REQUIRED_LIVE_PACKAGES=(
+  pipewire-audio
+  pipewire-pulse
+  wireplumber
+  alsa-utils
+  pulseaudio-utils
+  firmware-iwlwifi
+  firmware-brcm80211
+  firmware-atheros
+  firmware-realtek
+  firmware-mediatek
+  firmware-intel-sound
+  firmware-sof-signed
+  firmware-intel-graphics
+  firmware-amd-graphics
+)
+for package in "${REQUIRED_LIVE_PACKAGES[@]}"; do
+  package_status="$(dpkg-query --admindir="$DPKG_ADMIN_DIR" --show --showformat='${db:Status-Status}' "$package" 2>/dev/null || true)"
+  if [[ "$package_status" != "installed" ]]; then
+    rm -rf "$APT_SOURCE_TMP"
+    echo "Required live-image package is not installed: $package (status: ${package_status:-missing})" >&2
+    exit 1
+  fi
+done
+VERIFIED_HARDWARE_PACKAGES="${REQUIRED_LIVE_PACKAGES[*]}"
 rm -rf "$APT_SOURCE_TMP"
 echo "Verified Debian security and updates APT sources inside live root filesystem."
+echo "Verified installed live-image packages: $VERIFIED_HARDWARE_PACKAGES"
 
 ISO="$ROOT/MAC-OS-amd64.iso"
 if [[ -f "$ROOT/binary.hybrid.iso" ]]; then
@@ -161,6 +190,7 @@ MANIFEST="$ROOT/MAC-OS-build-manifest.txt"
   echo "Live-build: $(lb --version | head -n 1)"
   echo "Bootloaders: Syslinux/ISOLINUX (BIOS) + GRUB EFI (UEFI)"
   echo "Image format: ISO hybrid (optical media + USB block-device boot)"
+  echo "Verified live hardware packages: ${VERIFIED_HARDWARE_PACKAGES:-not checked}"
   echo "Build tools: Debian Trixie host container (--build-with-chroot false; matched target distribution)"
   if command -v git >/dev/null 2>&1 && git rev-parse --short HEAD >/dev/null 2>&1; then
     echo "Source commit: $(git rev-parse HEAD)"

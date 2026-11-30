@@ -18,6 +18,9 @@ for package in pipewire-audio pipewire-pulse wireplumber alsa-utils pulseaudio-u
 done
 grep -Fq 'binary/live/vmlinuz' "$BUILD_SCRIPT"
 grep -Fq 'binary/live/initrd.img' "$BUILD_SCRIPT"
+grep -Fq 'unsquashfs -f -d "$APT_SOURCE_TMP" "$LIVE_ROOTFS" etc/apt var/lib/dpkg/status' "$BUILD_SCRIPT"
+grep -Fq 'dpkg-query --admindir="$DPKG_ADMIN_DIR"' "$BUILD_SCRIPT"
+grep -Fq 'VERIFIED_HARDWARE_PACKAGES=' "$BUILD_SCRIPT"
 grep -Fq -- '--apt-secure true' "$BUILD_SCRIPT"
 grep -Fq -- '--bootloaders "syslinux grub-efi"' "$BUILD_SCRIPT"
 grep -Fq 'grub-efi-ia32-bin' "$WORKFLOW"

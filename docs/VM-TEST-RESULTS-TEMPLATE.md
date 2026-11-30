@@ -15,6 +15,9 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 | QEMU version | |
 | VirtualBox version | |
 | GNOME Shell version (guest) | |
+| Current verified ISO SHA-256 | `f1d901d8d50cdc455e9b163218741f4d1e10a2b19e1297a1aafa76e9012a0146` |
+| ISO build workflow | [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083) |
+| ISO build commit | `0802265` |
 
 ## Firmware and live boot
 

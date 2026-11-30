@@ -13,16 +13,17 @@
 - [x] Package GNOME desktop, network manager, and core apps
 - [x] Add PipeWire/WirePlumber audio services, common Wi-Fi firmware, Intel/AMD graphics firmware, and Intel SST/SOF audio firmware (hardware runtime validation remains pending)
 - [x] Add build checksum and source manifest
+- [x] Verify critical PipeWire/WirePlumber, Wi-Fi, graphics and audio firmware packages against the generated live root filesystem's dpkg database (new CI enforcement)
 - [x] Add source consistency checks to CI
 - [x] Add standalone ISO checksum and El Torito boot-catalog verifier
 - [x] Add GNOME System Monitor, Calculator, Disk Utility, and extension preferences
 - [x] Add MAC dconf defaults, wallpaper, and boot-theme assets
 - [x] Add generated build hook for dconf compilation and Plymouth initramfs update
-- [x] Complete successful CI ISO build (GitHub Actions run [#46269318129](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46269318129), commit `72345ea`, 2026-11-29; Debian Trixie live-build generated the amd64 hybrid ISO)
-- [x] Verify generated ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,803,091,968 bytes; SHA-256 `a515f082a6921a105368075498af05e3a7eb3ab74c978fd0d6bab3fb1de9fff2`; artifact uploaded as `MAC-OS-live-amd64`; artifact ZIP has a separate digest and was not independently downloaded/rehashed here)
+- [x] Complete successful CI ISO build (latest hardware-enabled build: run [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083), commit `0802265`, 2026-11-30; Debian Trixie live-build generated the amd64 hybrid ISO)
+- [x] Verify latest ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,804,861,440 bytes; SHA-256 `f1d901d8d50cdc455e9b163218741f4d1e10a2b19e1297a1aafa76e9012a0146`; artifact uploaded as `MAC-OS-live-amd64`; build log confirms required PipeWire and firmware packages were installed; artifact ZIP has a separate digest)
 - [x] Add QEMU BIOS/UEFI launch helper and VM test matrix
 - [ ] Boot in QEMU/VirtualBox (BIOS and UEFI)
-- [ ] Verify networking, audio, display, and live-session stability
+- [ ] Verify networking, audio, display, and live-session stability (runtime hardware/VM tests still pending)
 
 ## Phase 2 — Desktop experience
 - [x] MAC top-panel menu
