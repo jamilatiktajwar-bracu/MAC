@@ -24,6 +24,8 @@ The **Build MAC OS Live ISO** workflow triggers on relevant source changes and c
 - Files, Epiphany Web, Terminal, Settings, Text Editor
 - GNOME Extension Preferences, System Monitor, Calculator, Disk Utility
 - NetworkManager
+- PipeWire audio services with WirePlumber policy manager, PulseAudio compatibility, and ALSA/PulseAudio command-line diagnostics
+- Common Intel, Broadcom, Atheros, Realtek, and MediaTek wireless firmware; Intel/AMD graphics firmware; and Intel SST/SOF audio firmware (device/driver compatibility is hardware-dependent and still requires testing)
 - Official Debian `trixie-security` APT source configured explicitly for build and live session; Debian Trixie `trixie-updates` is provided by live-build; APT signature verification is enabled
 - live-boot / live-config
 - Inter and emoji fonts, Papirus icons, Plymouth

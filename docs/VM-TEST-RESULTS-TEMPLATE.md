@@ -41,10 +41,13 @@ A successful El Torito catalog check confirms that boot entries exist in the ima
 | Favorites keyboard Up/Down reorder | Not tested | |
 | Launcher search and keyboard navigation | Not tested | |
 | Files, Web, Settings, Terminal, Text Editor | Not tested | |
+| PipeWire / WirePlumber session services | Not tested | |
 | Audio output | Not tested | |
 | Microphone input | Not tested | |
 | NetworkManager / virtual Ethernet | Not tested | |
-| Physical Wi-Fi chipset | Not tested | |
+| Physical Wi-Fi firmware / chipset | Not tested | |
+| Intel / AMD graphics firmware and driver | Not tested | |
+| Intel SST / SOF audio firmware (where applicable) | Not tested | |
 | Display resize / fullscreen / resolution | Not tested | |
 | Suspend / resume | Not tested | |
 | Keyboard-only accessibility / screen reader | Not tested | |

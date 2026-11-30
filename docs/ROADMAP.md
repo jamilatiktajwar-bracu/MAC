@@ -11,6 +11,7 @@
 - [x] Configure explicit trixie-security APT sources for both build and live session; verify exact suite and apt signatures in CI
 - [x] Use Debian Trixie's live-build `trixie-updates` source during package resolution
 - [x] Package GNOME desktop, network manager, and core apps
+- [x] Add PipeWire/WirePlumber audio services, common Wi-Fi firmware, Intel/AMD graphics firmware, and Intel SST/SOF audio firmware (hardware runtime validation remains pending)
 - [x] Add build checksum and source manifest
 - [x] Add source consistency checks to CI
 - [x] Add standalone ISO checksum and El Torito boot-catalog verifier

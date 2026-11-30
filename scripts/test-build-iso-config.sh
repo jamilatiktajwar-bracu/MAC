@@ -13,6 +13,9 @@ if grep -Fq -- '--linux-packages none' "$BUILD_SCRIPT"; then
 fi
 grep -Fq -- '--linux-packages linux-image' "$BUILD_SCRIPT"
 grep -Fqx 'linux-image-amd64' "$PACKAGE_LIST"
+for package in pipewire-audio pipewire-pulse wireplumber alsa-utils pulseaudio-utils firmware-iwlwifi firmware-brcm80211 firmware-atheros firmware-realtek firmware-mediatek firmware-intel-sound firmware-sof-signed firmware-intel-graphics firmware-amd-graphics; do
+  grep -Fqx "$package" "$PACKAGE_LIST"
+done
 grep -Fq 'binary/live/vmlinuz' "$BUILD_SCRIPT"
 grep -Fq 'binary/live/initrd.img' "$BUILD_SCRIPT"
 grep -Fq -- '--apt-secure true' "$BUILD_SCRIPT"

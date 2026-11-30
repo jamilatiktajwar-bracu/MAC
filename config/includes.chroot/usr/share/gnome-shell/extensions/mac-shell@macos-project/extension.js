@@ -230,6 +230,10 @@ export default class MacShellExtension extends Extension {
     }
     const monitor = Main.layoutManager.primaryMonitor;
     const launcherWidth = Math.max(280, Math.min(440, (monitor?.width ?? 800) - 32));
+    // Build the app catalogue once per launcher session instead of sorting
+    // every installed application again on each search keystroke.
+    this._launcherCatalog = Gio.AppInfo.get_all().filter(app => app.should_show())
+      .sort((a, b) => a.get_name().localeCompare(b.get_name()));
     this._launcher = new St.BoxLayout({ vertical: true, style_class: 'mac-launcher', width: launcherWidth });
     this._launcherEntry = new St.Entry({
       style_class: 'mac-launcher-search', hint_text: 'Search applications…',
@@ -287,8 +291,7 @@ export default class MacShellExtension extends Extension {
   _populateLauncher(query) {
     if (!this._launcherList) return;
     this._launcherList.destroy_all_children();
-    const apps = Gio.AppInfo.get_all().filter(app => app.should_show())
-      .sort((a, b) => a.get_name().localeCompare(b.get_name()));
+    const apps = this._launcherCatalog ?? [];
     const normalized = query.trim().toLocaleLowerCase();
     const matches = apps.filter(app => {
       const searchFields = [
@@ -343,6 +346,7 @@ export default class MacShellExtension extends Extension {
     this._launcherEntry = null;
     this._launcherList = null;
     this._launcherApps = null;
+    this._launcherCatalog = null;
   }
 
   _addAppItem(label, desktopId) {

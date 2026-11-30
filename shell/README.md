@@ -11,7 +11,7 @@ Experimental GNOME Shell extension. Current features:
 - Optional dock auto-hide, initially hidden on session enable, with reveal restricted to the primary monitor's bottom edge
 - Native Dock transitions and magnification respect GNOME animation settings; reduced-motion preference is also honored on GNOME 51+
 - MAC menu shortcuts to open Home and Downloads in Files
-- Searchable installed-app launcher matches application names, descriptions and executable IDs; results expose accessible names and Up/Down/Enter/Escape controls
+- Searchable installed-app launcher matches application names, descriptions and executable IDs; caches the sorted app catalogue for each open session and exposes accessible results with Up/Down/Enter/Escape controls
 - Search-enabled installed-app picker in MAC Desktop Settings for finding favorites in larger app lists
 - Configurable keyboard shortcut (default Super+K) to open the launcher
 - Dock repositioning when the primary monitor layout changes

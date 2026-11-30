@@ -19,6 +19,22 @@ gnome-disk-utility
 gnome-text-editor
 network-manager
 network-manager-gnome
+# Explicit audio services and simple hardware diagnostics.
+pipewire-audio
+pipewire-pulse
+wireplumber
+alsa-utils
+pulseaudio-utils
+# Common Wi-Fi, graphics, and Intel audio firmware; hardware support varies.
+firmware-iwlwifi
+firmware-brcm80211
+firmware-atheros
+firmware-realtek
+firmware-mediatek
+firmware-intel-sound
+firmware-sof-signed
+firmware-intel-graphics
+firmware-amd-graphics
 dconf-cli
 libglib2.0-bin
 plymouth

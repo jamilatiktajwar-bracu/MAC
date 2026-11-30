@@ -113,9 +113,12 @@ Record the host OS, QEMU/VirtualBox version, firmware mode, ISO SHA-256, boot re
 
 Run these checks in both QEMU and VirtualBox where the virtual hardware supports them. Record each result as Pass, Fail, or Not tested; include the VM configuration and logs.
 
-- [ ] Audio: confirm the virtual sound device is detected, select the output sink, and play a local test sound.
+- [ ] Audio: confirm PipeWire/WirePlumber are active, the virtual sound device is detected, select the output sink, and play a local test sound.
 - [ ] Microphone: confirm input device detection and a short recording/playback test (if virtual input is configured).
 - [ ] Wi-Fi/network: confirm NetworkManager sees the configured virtual network adapter, obtains an address, and can reach a known HTTPS endpoint. A virtual Ethernet adapter does not validate physical Wi-Fi chipset support.
+- [ ] On physical hardware, verify the installed Intel/Broadcom/Atheros/Realtek/MediaTek Wi-Fi firmware matches the chipset and loads without firmware errors.
+- [ ] Confirm Intel/AMD GPU firmware loads and test the expected graphics driver; firmware presence alone does not prove acceleration works.
+- [ ] Confirm Intel SST/SOF firmware is loaded on systems that use those audio DSPs; unsupported chipsets should be recorded explicitly.
 - [ ] Display: test the default resolution, resizing/full-screen, multi-resolution changes, and GNOME Wayland session stability.
 - [ ] Suspend/resume: attempt suspend and resume, then verify display, audio, network, keyboard, and pointer recover. Mark unsupported hypervisor behavior as Not supported rather than Passed.
 - [ ] Accessibility: navigate Settings, launcher, and Dock using keyboard only; verify screen-reader labels and focus visibility.
@@ -125,10 +128,15 @@ Suggested diagnostics:
 
 ```bash
 nmcli device status
+journalctl -k -b | grep -i firmware
 apt-cache policy
 apt-get update
 wpctl status
 pactl info
+pactl list short sinks
+pactl list short sources
+speaker-test -t sine -f 440 -l 1
+arecord -d 5 -f cd /tmp/mac-mic-test.wav
 loginctl session-status
 journalctl --user -b -p warning
 journalctl -b -p warning
