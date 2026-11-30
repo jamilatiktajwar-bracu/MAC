@@ -23,8 +23,8 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Fail | Run [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466) reached the Debian ISOLINUX menu but the smoke harness did not send Enter; desktop was not reached. This is a harness failure, not proof of a kernel/desktop failure. Evidence: [QEMU logs/screenshots](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466/artifacts/15351879612). |
-| QEMU | UEFI / OVMF | Not tested | BIOS timed out first, so the workflow did not proceed to UEFI. Retest with the QMP boot-menu key fix. |
+| QEMU | BIOS | Fail | Run [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849) sent Enter successfully through QMP, but the screenshot showed QEMU's `Display output is not active.` placeholder after the guest transition. The live desktop was not visible; this is a display-capture/guest-output failure, not confirmation of a kernel crash. Evidence: [QEMU logs/screenshots](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849/artifacts/15354538842). Earlier boot-menu interaction failure: [run #46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466). |
+| QEMU | UEFI / OVMF | Not tested | BIOS did not reach a visible desktop, so the workflow did not proceed to UEFI. The next retry uses standard VGA and windowed GTK. |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
 

@@ -85,6 +85,16 @@ if ! grep -Fq -- '-accel tcg,thread=multi' "$QEMU_ARGUMENT_LOG"; then
   cat "$QEMU_ARGUMENT_LOG" >&2
   exit 1
 fi
+if ! grep -Fq -- '-vga std' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU smoke harness must use the compatibility standard VGA adapter." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
+if ! grep -Fq -- '-display gtk,gl=off,zoom-to-fit=on' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU smoke harness must use the windowed, zoom-to-fit GTK display." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
 if ! grep -Fq -- '-boot d' "$QEMU_ARGUMENT_LOG"; then
   echo "QEMU harness did not boot the test ISO from the virtual optical drive." >&2
   cat "$QEMU_ARGUMENT_LOG" >&2

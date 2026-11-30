@@ -83,9 +83,9 @@ run_firmware() {
     fi
     "$qemu_bin" "${qemu_args[@]}" \
       -name "MAC OS ${firmware} live smoke" -m 4096 -smp 2 \
-      -cdrom "$iso" -boot d -vga virtio \
+      -cdrom "$iso" -boot d -vga std \
       -nic user,model=virtio-net-pci \
-      -display gtk,full-screen=on,gl=off \
+      -display gtk,gl=off,zoom-to-fit=on \
       -qmp "unix:$qmp_socket,server=on,wait=off" \
       -monitor none -serial none -no-reboot \
       >>"$qemu_log" 2>&1 &
