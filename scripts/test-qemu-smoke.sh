@@ -54,7 +54,7 @@ if ! grep -Fq -- "-drive if=pflash,format=raw,readonly=on,file=$OVMF_CODE_PATH" 
   cat "$QEMU_ARGUMENT_LOG" >&2
   exit 1
 fi
-if ! grep -Eq -- '-drive if=pflash,format=raw,file=.*/mac-ovmf-vars\\.[^[:space:]]+' "$QEMU_ARGUMENT_LOG"; then
+if ! grep -Fq -- '-drive if=pflash,format=raw,file=' "$QEMU_ARGUMENT_LOG" || ! grep -Fq 'mac-ovmf-vars.' "$QEMU_ARGUMENT_LOG"; then
   echo "QEMU UEFI command did not use an isolated copy of the OVMF variable store." >&2
   cat "$QEMU_ARGUMENT_LOG" >&2
   exit 1

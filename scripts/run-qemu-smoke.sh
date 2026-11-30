@@ -58,7 +58,7 @@ run_firmware() {
     }
     trap cleanup EXIT
     qemu_args=()
-    if [[ -e /dev/kvm ]]; then
+    if [[ -e /dev/kvm && -r /dev/kvm && -w /dev/kvm ]]; then
       qemu_args+=(-enable-kvm); echo "Acceleration: KVM" > "$qemu_log"
     else
       qemu_args+=(-accel tcg,thread=multi); echo "Acceleration: TCG" > "$qemu_log"
