@@ -51,7 +51,7 @@ MOCK_FFMPEG
 cat > "$TMP/bin/tesseract" <<'MOCK_TESSERACT'
 #!/usr/bin/env bash
 set -euo pipefail
-printf '%s\n' "${MOCK_OCR_TEXT:-⌘ MAC Desktop}"
+printf '%s\n' "${MOCK_OCR_TEXT:-⌘ MAC Activities Desktop}"
 MOCK_TESSERACT
 chmod +x "$TMP/bin/"*
 export PATH="$TMP/bin:$PATH"
@@ -120,4 +120,16 @@ if ! grep -Fq "Timed out waiting for visible MAC desktop branding" "$TMP/negativ
   exit 1
 fi
 
-echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF, valid PNG, TCG/KVM paths and negative OCR detection)."
+# MAC text alone can be a boot splash; it must not count as the GNOME desktop.
+export MOCK_OCR_TEXT="MAC OS boot splash"
+if bash "$SCRIPT" "$TMP/test.iso" >"$TMP/splash-ocr.log" 2>&1; then
+  echo "QEMU harness incorrectly accepted a MAC-only splash as the live desktop." >&2
+  exit 1
+fi
+if ! grep -Fq "Timed out waiting for visible MAC desktop branding" "$TMP/splash-ocr.log"; then
+  echo "QEMU harness failed for an unexpected reason in the splash-only OCR test." >&2
+  cat "$TMP/splash-ocr.log" >&2
+  exit 1
+fi
+
+echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF, valid PNG, TCG/KVM paths, and desktop/splash OCR cases)."

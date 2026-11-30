@@ -110,7 +110,7 @@ QEMU_AUDIO_BACKEND=pipewire bash scripts/run-vm.sh MAC-OS-amd64.iso bios  # opti
 QEMU_AUDIO_BACKEND=alsa bash scripts/run-vm.sh MAC-OS-amd64.iso bios      # optional ALSA backend
 ```
 
-The ISO workflow also runs a graphical QEMU smoke test for BIOS and UEFI/OVMF, captures screenshots, and checks OCR for the MAC desktop marker. Download the `MAC-QEMU-live-boot-evidence` artifact from the same Actions run and review both screenshots and logs. This CI check is a useful boot regression signal, not a substitute for a human review of the full desktop, Notes editing, accessibility, audio, or suspend/resume. For interactive local testing, confirm the VM reaches the live GNOME desktop, then complete the checklist above. The launcher script uses 4 GB RAM, 2 virtual CPUs, a virtio display/network adapter, and boots from the ISO. Close the QEMU window to stop the VM.
+The ISO workflow also runs a graphical QEMU smoke test for BIOS and UEFI/OVMF, captures screenshots, and checks OCR for both the MAC panel branding and GNOME `Activities` marker (to avoid treating a MAC-only splash screen as the desktop). Download the `MAC-QEMU-live-boot-evidence` artifact from the same Actions run and review both screenshots and logs. This CI check is a useful boot regression signal, not a substitute for a human review of the full desktop, Notes editing, accessibility, audio, or suspend/resume. For interactive local testing, confirm the VM reaches the live GNOME desktop, then complete the checklist above. The launcher script uses 4 GB RAM, 2 virtual CPUs, a virtio display/network adapter, and boots from the ISO. Close the QEMU window to stop the VM.
 
 ## VirtualBox firmware tests
 

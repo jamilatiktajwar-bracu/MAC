@@ -102,9 +102,9 @@ print(f"Validated QEMU screenshot PNG: {width}x{height}")
 PY
           ocr_text="$(tesseract "$screenshot" stdout 2>/dev/null || true)"
           printf '%s\n' "$ocr_text" > "$ocr_report"
-          if grep -Eiq "(^|[^[:alnum:]])mac([^[:alnum:]]|$)" <<<"$ocr_text"; then
+          if grep -Eiq "(^|[^[:alnum:]])mac([^[:alnum:]]|$)" <<<"$ocr_text" && grep -Eiq "(^|[^[:alnum:]])activities([^[:alnum:]]|$)" <<<"$ocr_text"; then
             desktop_seen=1
-            echo "Detected MAC branding in QEMU guest display ($firmware, after ${elapsed}s)."
+            echo "Detected MAC branding and GNOME Activities in QEMU guest display ($firmware, after ${elapsed}s)."
             break
           fi
         fi

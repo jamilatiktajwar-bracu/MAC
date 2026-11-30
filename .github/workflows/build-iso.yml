@@ -144,8 +144,8 @@ jobs:
               print(f"- Tested ISO SHA-256: `{digest.hexdigest()}`")
           else:
               print("- Tested ISO: unavailable (download/build did not complete)")
-          print("| Firmware | Screenshot | Dimensions | MAC OCR marker | Evidence log |")
-          print("|---|---|---:|---|---|")
+          print("| Firmware | Screenshot | Dimensions | MAC marker | GNOME Activities marker | Evidence log |")
+          print("|---|---|---:|---|---|---|")
           for mode in ("bios", "uefi"):
               image = root / f"mac-qemu-{mode}.png"
               ocr = root / f"mac-qemu-{mode}.ocr.txt"
@@ -161,8 +161,10 @@ jobs:
                           valid_png = width >= 1024 and height >= 600
                   except OSError:
                       pass
-              marker = bool(ocr.is_file() and re.search(r"(^|[^A-Za-z0-9])MAC([^A-Za-z0-9]|$)", ocr.read_text(errors="replace"), re.I))
-              print(f"| {mode.upper()} | {'valid' if valid_png else 'missing/invalid'} | {dimensions} | {'detected' if marker else 'not detected'} | {'present' if log.is_file() else 'missing'} |")
+              text = ocr.read_text(errors="replace") if ocr.is_file() else ""
+              marker = bool(re.search(r"(^|[^A-Za-z0-9])MAC([^A-Za-z0-9]|$)", text, re.I))
+              activities = bool(re.search(r"(^|[^A-Za-z0-9])Activities([^A-Za-z0-9]|$)", text, re.I))
+              print(f"| {mode.upper()} | {'valid' if valid_png else 'missing/invalid'} | {dimensions} | {'detected' if marker else 'not detected'} | {'detected' if activities else 'not detected'} | {'present' if log.is_file() else 'missing'} |")
           PY
 
       - name: Upload QEMU screenshots and boot evidence
