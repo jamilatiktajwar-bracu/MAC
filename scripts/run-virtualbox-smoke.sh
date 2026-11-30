@@ -12,7 +12,8 @@ if [[ -z "$ISO" || ! -r "$ISO" || ! -s "$ISO" ]]; then
   exit 1
 fi
 case "$FIRMWARE" in
-  bios|uefi) ;;
+  bios) VBOX_FIRMWARE="bios" ;;
+  uefi) VBOX_FIRMWARE="efi" ;;
   *) echo "Unknown firmware '$FIRMWARE'; use bios or uefi." >&2; exit 2 ;;
 esac
 if ! command -v "$VBOXMANAGE" >/dev/null 2>&1; then
@@ -46,10 +47,10 @@ created=1
 "$VBOXMANAGE" modifyvm "$VM_NAME" \
   --memory 4096 --cpus 2 \
   --boot1 dvd --boot2 none --boot3 none --boot4 none \
-  --firmware "$FIRMWARE" \
+  --firmware "$VBOX_FIRMWARE" \
   --graphicscontroller vmsvga --vram 128 \
   --nic1 nat
-"$VBOXMANAGE" storagectl "$VM_NAME" --name SATA --add sata --controller IntelAhci --portcount 2
+"$VBOXMANAGE" storagectl "$VM_NAME" --name SATA --add sata --controller IntelAHCI --portcount 2
 "$VBOXMANAGE" storageattach "$VM_NAME" \
   --storagectl SATA --port 0 --device 0 --type dvddrive \
   --medium "$ISO" --mtype readonly

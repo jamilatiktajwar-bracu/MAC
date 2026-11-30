@@ -30,7 +30,7 @@ bash "$SCRIPT" "$TMP/MAC-OS-amd64.iso" bios MAC-OS-bios-test >/dev/null
 bash "$SCRIPT" "$TMP/MAC-OS-amd64.iso" uefi MAC-OS-uefi-test >/dev/null
 
 grep -Fq 'modifyvm MAC-OS-bios-test --memory 4096 --cpus 2 --boot1 dvd --boot2 none --boot3 none --boot4 none --firmware bios' "$VBOX_COMMAND_LOG"
-grep -Fq 'modifyvm MAC-OS-uefi-test --memory 4096 --cpus 2 --boot1 dvd --boot2 none --boot3 none --boot4 none --firmware uefi' "$VBOX_COMMAND_LOG"
+grep -Fq 'modifyvm MAC-OS-uefi-test --memory 4096 --cpus 2 --boot1 dvd --boot2 none --boot3 none --boot4 none --firmware efi' "$VBOX_COMMAND_LOG"
 grep -Fq "storageattach MAC-OS-bios-test --storagectl SATA --port 0 --device 0 --type dvddrive --medium $TMP/MAC-OS-amd64.iso --mtype readonly" "$VBOX_COMMAND_LOG"
 grep -Fq 'startvm MAC-OS-bios-test --type gui' "$VBOX_COMMAND_LOG"
 grep -Fq 'startvm MAC-OS-uefi-test --type gui' "$VBOX_COMMAND_LOG"
