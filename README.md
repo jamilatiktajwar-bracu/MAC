@@ -6,7 +6,7 @@ A macOS-inspired desktop project with original branding and implementation, init
 
 ## Current status
 
-Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. CI successfully built the Notes-enabled Debian 13 (Trixie) amd64 ISO from commit `4cc73d6` (run [#46355491147](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147)), verified SHA-256 `4cc6c5d4e04d129b2c08d85e219eb270de8b0f563dd7acaecefae8be2e6751de`, and confirmed BIOS/UEFI El Torito entries. The live filesystem package check confirms the GTK4/Python runtime for Notes plus PipeWire/WirePlumber and common Wi-Fi/graphics/audio firmware packages. A follow-on CI job now boots the ISO with QEMU BIOS and UEFI, captures guest screenshots, and checks for visible MAC desktop branding. VirtualBox UI interaction and physical-hardware compatibility still require manual testing; this is not yet a release-ready OS.
+Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. The latest completed Notes-enabled Debian 13 (Trixie) amd64 build is commit `b185489` (run [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466)); CI verified SHA-256 `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d`, ISO size 1,804,861,440 bytes, and BIOS/UEFI El Torito entries. The live filesystem package check confirmed the GTK4/Python runtime for Notes plus PipeWire/WirePlumber and common Wi-Fi/graphics/audio firmware packages. A dependent QEMU BIOS/UEFI graphical boot job is currently testing that exact artifact; screenshots/OCR/logs are not yet available. Newer source changes add stricter QEMU screenshot validation, wider live-rootfs dependency checks, Orca/AT-SPI support, and expanded Notes accessibility; their ISO build is queued. VirtualBox and physical-hardware testing remain outstanding; this is not yet a release-ready OS.
 
 ## Browser prototype
 
@@ -33,7 +33,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [Live-session diagnostics collector](scripts/collect-live-diagnostics.sh) (also installed as `mac-diagnostics` in the image)
 - [Roadmap](docs/ROADMAP.md)
 - [Native MAC Notes source and storage tests](apps/mac-notes/README.md)
-- [Latest Notes-enabled ISO build and artifact](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147)
+- [Latest completed Notes-enabled ISO build and artifact](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466)
 
 ## Development principles
 

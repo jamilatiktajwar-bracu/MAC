@@ -7,15 +7,15 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 | Field | Value |
 |---|---|
 | ISO filename | `MAC-OS-amd64.iso` |
-| SHA-256 | `4cc6c5d4e04d129b2c08d85e219eb270de8b0f563dd7acaecefae8be2e6751de` |
-| Git commit | `4cc73d6e14e65f2b5ca633512ddb9d3cb3d29bab` |
-| Build Actions run | [#46355491147](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147) |
+| SHA-256 | `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d` |
+| Git commit | `b185489a00d3ca1f627ac1d32f20dca2e0bc01ea` |
+| Build Actions run | [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466) |
 | Test date (UTC) | |
 | Host OS / version | |
 | QEMU version | |
 | VirtualBox version | |
 | GNOME Shell version (guest) | |
-| ISO artifact URL / Actions run | [MAC-OS-live-amd64](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147/artifacts/15347744653) |
+| ISO artifact URL / Actions run | [MAC-OS-live-amd64](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466/artifacts/15351593429) |
 | ISO artifact expiry date | 2026-12-07 |
 | ISO size | 1,804,861,440 bytes |
 
@@ -23,7 +23,7 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Not tested | This older artifact predates the automated QEMU live-boot job; do not transfer evidence from a later ISO build. |
+| QEMU | BIOS | Not tested | The dependent QEMU BIOS/UEFI graphical job for this exact build is still running; keep Not tested until its evidence artifact is uploaded and reviewed. |
 | QEMU | UEFI / OVMF | Not tested | This older artifact predates the automated QEMU live-boot job; do not transfer evidence from a later ISO build. |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
