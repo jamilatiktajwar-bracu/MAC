@@ -6,7 +6,7 @@ A macOS-inspired desktop project with original branding and implementation, init
 
 ## Current status
 
-Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. CI successfully built the hardware-enabled Debian 13 (Trixie) amd64 ISO from commit `0802265` (run [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083)), verified SHA-256 `f1d901d8d50cdc455e9b163218741f4d1e10a2b19e1297a1aafa76e9012a0146`, and confirmed BIOS/UEFI El Torito entries. The build log confirms PipeWire and common Wi-Fi/graphics/audio firmware packages were installed in the live filesystem. QEMU/VirtualBox firmware boot and live GNOME desktop tests are still outstanding; this is not yet a release-ready OS.
+Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. CI successfully built the Notes-enabled Debian 13 (Trixie) amd64 ISO from commit `4cc73d6` (run [#46355491147](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147)), verified SHA-256 `4cc6c5d4e04d129b2c08d85e219eb270de8b0f563dd7acaecefae8be2e6751de`, and confirmed BIOS/UEFI El Torito entries. The live filesystem package check confirms the GTK4/Python runtime for Notes plus PipeWire/WirePlumber and common Wi-Fi/graphics/audio firmware packages. A follow-on CI job now boots the ISO with QEMU BIOS and UEFI, captures guest screenshots, and checks for visible MAC desktop branding. VirtualBox UI interaction and physical-hardware compatibility still require manual testing; this is not yet a release-ready OS.
 
 ## Browser prototype
 
@@ -27,12 +27,13 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [GNOME Control Center integration strategy](docs/GNOME-CONTROL-CENTER-INTEGRATION.md)
 - [Shell features and testing](shell/README.md)
 - [QEMU BIOS/UEFI launcher](scripts/run-vm.sh)
+- [Automated QEMU graphical boot smoke test](scripts/run-qemu-smoke.sh)
 - [ISO build guide](docs/BOOTABLE-ISO.md)
 - [VM test checklist](docs/SHELL-VM-TEST.md)
 - [Live-session diagnostics collector](scripts/collect-live-diagnostics.sh) (also installed as `mac-diagnostics` in the image)
 - [Roadmap](docs/ROADMAP.md)
 - [Native MAC Notes source and storage tests](apps/mac-notes/README.md)
-- [Latest verified hardware-enabled ISO build](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083)
+- [Latest Notes-enabled ISO build and artifact](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147)
 
 ## Development principles
 

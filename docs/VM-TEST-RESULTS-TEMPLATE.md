@@ -6,28 +6,29 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 
 | Field | Value |
 |---|---|
-| ISO filename | |
-| SHA-256 | |
-| Git commit | |
-| Build Actions run | |
+| ISO filename | `MAC-OS-amd64.iso` |
+| SHA-256 | `4cc6c5d4e04d129b2c08d85e219eb270de8b0f563dd7acaecefae8be2e6751de` |
+| Git commit | `4cc73d6e14e65f2b5ca633512ddb9d3cb3d29bab` |
+| Build Actions run | [#46355491147](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147) |
 | Test date (UTC) | |
 | Host OS / version | |
 | QEMU version | |
 | VirtualBox version | |
 | GNOME Shell version (guest) | |
-| ISO artifact URL / Actions run | |
-| ISO artifact expiry date | |
+| ISO artifact URL / Actions run | [MAC-OS-live-amd64](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46355491147/artifacts/15347744653) |
+| ISO artifact expiry date | 2026-12-07 |
+| ISO size | 1,804,861,440 bytes |
 
 ## Firmware and live boot
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Not tested | |
-| QEMU | UEFI / OVMF | Not tested | |
+| QEMU | BIOS | Not tested | Awaiting the new QEMU graphical smoke-test job |
+| QEMU | UEFI / OVMF | Not tested | Awaiting the new QEMU graphical smoke-test job |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
 
-A successful El Torito catalog check confirms that boot entries exist in the image. It does not prove that firmware can boot the image or reach the desktop.
+A successful El Torito catalog check confirms that boot entries exist in the image. It does not prove that firmware can boot the image or reach the desktop. The QEMU workflow must complete and its screenshot/OCR evidence must be reviewed before updating the QEMU rows from Not tested. Even a successful QEMU smoke test does not validate VirtualBox.
 
 ## Desktop and device checks
 
