@@ -23,8 +23,8 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Not tested | Awaiting the new QEMU graphical smoke-test job |
-| QEMU | UEFI / OVMF | Not tested | Awaiting the new QEMU graphical smoke-test job |
+| QEMU | BIOS | Not tested | This older artifact predates the automated QEMU live-boot job; do not transfer evidence from a later ISO build. |
+| QEMU | UEFI / OVMF | Not tested | This older artifact predates the automated QEMU live-boot job; do not transfer evidence from a later ISO build. |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
 
@@ -67,6 +67,7 @@ A virtual Ethernet NIC does not validate physical Wi-Fi compatibility. Record un
 ## Evidence to attach
 
 - Screenshot of the live desktop after boot, with hypervisor and firmware mode identified.
+- For automated QEMU runs, attach the same build run's `MAC-QEMU-live-boot-evidence` artifact (BIOS/UEFI screenshots, OCR reports, and QEMU logs).
 - Output of `sha256sum -c MAC-OS-amd64.iso.sha256`.
 - `gnome-shell --version` and `gnome-extensions info mac-shell@macos-project`.
 - `nmcli device status`, `wpctl status`, and relevant warning/error excerpts from `journalctl`.
