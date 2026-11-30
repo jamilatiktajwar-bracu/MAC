@@ -37,9 +37,9 @@ def chunk(kind, payload):
     body = kind + payload
     return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body) & 0xffffffff)
 
-row = b"\\x00" + (b"\\x30\\x50\\x70" * width)
+row = b"\x00" + (b"\x30\x50\x70" * width)
 png = (
-    b"\\x89PNG\\r\\n\\x1a\\n"
+    b"\x89PNG\r\n\x1a\n"
     + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
     + chunk(b"IDAT", zlib.compress(row * height))
     + chunk(b"IEND", b"")
@@ -70,7 +70,7 @@ import sys
 for path in sys.argv[1:]:
     with open(path, "rb") as image:
         header = image.read(24)
-    assert header[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"invalid PNG signature: {path}"
+    assert header[:8] == b"\x89PNG\r\n\x1a\n", f"invalid PNG signature: {path}"
     width, height = struct.unpack(">II", header[16:24])
     assert (width, height) == (1280, 800), f"unexpected screenshot dimensions: {path}: {width}x{height}"
 PY

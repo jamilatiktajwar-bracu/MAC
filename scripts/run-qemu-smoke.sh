@@ -93,7 +93,7 @@ import sys
 path = sys.argv[1]
 with open(path, "rb") as image:
     header = image.read(24)
-if len(header) != 24 or header[:8] != b"\\x89PNG\\r\\n\\x1a\\n" or header[12:16] != b"IHDR":
+if len(header) != 24 or header[:8] != b"\x89PNG\r\n\x1a\n" or header[12:16] != b"IHDR":
     raise SystemExit(f"QEMU screenshot is not a valid PNG: {path}")
 width, height = struct.unpack(">II", header[16:24])
 if width < 1024 or height < 600:

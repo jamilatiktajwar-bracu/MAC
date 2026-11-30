@@ -152,7 +152,7 @@ jobs:
               if image.is_file():
                   try:
                       header = image.read_bytes()[:24]
-                      if len(header) == 24 and header[:8] == b"\\x89PNG\\r\\n\\x1a\\n" and header[12:16] == b"IHDR":
+                      if len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR":
                           width, height = struct.unpack(">II", header[16:24])
                           dimensions = f"{width}x{height}"
                           valid_png = width >= 1024 and height >= 600
