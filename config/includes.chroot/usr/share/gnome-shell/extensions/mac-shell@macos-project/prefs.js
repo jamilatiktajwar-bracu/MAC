@@ -67,6 +67,12 @@ export default class MacShellPreferences extends ExtensionPreferences {
       hexpand: true,
       valign: Gtk.Align.CENTER,
     });
+    appPicker.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject.$gtype, null, 'string'));
+    appPicker.set_enable_search(true);
+    pickerRow.subtitle = availableApps.length
+      ? `Search ${availableApps.length} installed applications by name.`
+      : 'No installed applications are available to add.';
+
     const addButton = new Gtk.Button({
       label: 'Add',
       valign: Gtk.Align.CENTER,

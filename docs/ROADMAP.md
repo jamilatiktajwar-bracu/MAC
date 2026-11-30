@@ -32,6 +32,8 @@
 - [ ] Validate menu, dock, launcher, and GNOME integration in VM
 - [ ] Window management polish and desktop behavior
 - [x] Native launcher adapts to smaller displays and monitor changes
+- [x] Launcher search matches application names, descriptions, executable names and desktop IDs; rows have accessible names
+- [x] MAC Desktop Settings installed-app picker supports expression-backed search
 - [x] Native dock and launcher keyboard-focus styling
 - [ ] Theme, icon, animation, and full accessibility pass
 - [x] Native Dock respects GNOME global animation and GNOME 51+ reduced-motion preferences (static validation added; GNOME runtime verification pending)

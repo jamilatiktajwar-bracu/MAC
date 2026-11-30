@@ -235,6 +235,7 @@ export default class MacShellExtension extends Extension {
       style_class: 'mac-launcher-search', hint_text: 'Search applications…',
       can_focus: true, track_hover: true,
     });
+    this._launcherEntry.accessible_name = 'Search installed applications';
     this._launcher.add_child(this._launcherEntry);
     this._launcherList = new St.BoxLayout({ vertical: true, style_class: 'mac-launcher-list' });
     this._launcher.add_child(this._launcherList);
@@ -288,8 +289,16 @@ export default class MacShellExtension extends Extension {
     this._launcherList.destroy_all_children();
     const apps = Gio.AppInfo.get_all().filter(app => app.should_show())
       .sort((a, b) => a.get_name().localeCompare(b.get_name()));
-    const normalized = query.trim().toLowerCase();
-    const matches = apps.filter(app => app.get_name().toLowerCase().includes(normalized)).slice(0, 10);
+    const normalized = query.trim().toLocaleLowerCase();
+    const matches = apps.filter(app => {
+      const searchFields = [
+        app.get_name(),
+        app.get_description(),
+        app.get_executable(),
+        app.get_id(),
+      ].filter(value => typeof value === 'string' && value.length > 0);
+      return searchFields.join(' ').toLocaleLowerCase().includes(normalized);
+    }).slice(0, 10);
     this._launcherApps = matches;
     this._launcherSelection = 0;
     if (!matches.length) {
@@ -302,6 +311,8 @@ export default class MacShellExtension extends Extension {
       rowContent.add_child(iconActor);
       rowContent.add_child(new St.Label({ text: app.get_name(), x_align: Clutter.ActorAlign.START }));
       const row = new St.Button({ style_class: 'mac-launcher-row', can_focus: true, child: rowContent });
+      row.accessible_name = app.get_name();
+      row.set_tooltip_text(app.get_name());
       row.connect('clicked', () => this._launchLauncherApp(app));
       if (index === 0) row.add_style_class_name('mac-launcher-row-selected');
       this._launcherList.add_child(row);

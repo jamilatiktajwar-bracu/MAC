@@ -11,7 +11,8 @@ Experimental GNOME Shell extension. Current features:
 - Optional dock auto-hide, initially hidden on session enable, with reveal restricted to the primary monitor's bottom edge
 - Native Dock transitions and magnification respect GNOME animation settings; reduced-motion preference is also honored on GNOME 51+
 - MAC menu shortcuts to open Home and Downloads in Files
-- Searchable installed-app launcher with icons and Up/Down/Enter/Escape controls
+- Searchable installed-app launcher matches application names, descriptions and executable IDs; results expose accessible names and Up/Down/Enter/Escape controls
+- Search-enabled installed-app picker in MAC Desktop Settings for finding favorites in larger app lists
 - Configurable keyboard shortcut (default Super+K) to open the launcher
 - Dock repositioning when the primary monitor layout changes
 
@@ -42,7 +43,9 @@ Log out/in if needed. On Wayland, don't restart Shell with Alt+F2, R.
 - MAC menu and About item appear on the top panel.
 - Dock appears centered at the primary monitor's bottom edge.
 - Files, Web, Text Editor, Settings and Terminal launch if installed.
-- App-grid button and Super+K open launcher; typing filters; arrows change selection; Enter launches; Escape closes.
+- App-grid button and Super+K open launcher; typing matches app names, descriptions and executable IDs; arrows change selection; Enter launches; Escape closes.
+- Launcher search field and result buttons expose meaningful accessible names.
+- MAC Desktop Settings app picker supports in-popup text search when adding favorites.
 - Running favorites have a dot indicator.
 - Dock remains correctly positioned after display/monitor changes.
 - With auto-hide enabled, the Dock starts hidden and reveals only in the primary monitor's bottom edge zone.

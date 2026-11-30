@@ -42,6 +42,7 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 - [ ] On GNOME 51+, enable reduced motion and confirm Dock transitions and magnification remain disabled
 - [ ] Dock auto-hide setting persists after logout/login
 - [ ] Favorite application IDs can be edited and saved in MAC Desktop Settings
+- [ ] Installed-app dropdown supports searching by application name and returns the selected desktop ID correctly
 - [ ] Favorites can be reordered by dragging rows and by the accessible Up/Down buttons
 - [ ] Saved drag-and-drop order appears in the Dock immediately and persists after logout/login
 - [ ] Updated favorites appear in the Dock without restarting GNOME Shell
