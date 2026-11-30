@@ -27,6 +27,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [GNOME Control Center integration strategy](docs/GNOME-CONTROL-CENTER-INTEGRATION.md)
 - [Shell features and testing](shell/README.md)
 - [QEMU BIOS/UEFI launcher](scripts/run-vm.sh)
+- [VirtualBox BIOS/UEFI live-test launcher](scripts/run-virtualbox-smoke.sh)
 - [Automated QEMU graphical boot smoke test](scripts/run-qemu-smoke.sh)
 - [ISO build guide](docs/BOOTABLE-ISO.md)
 - [VM test checklist](docs/SHELL-VM-TEST.md)

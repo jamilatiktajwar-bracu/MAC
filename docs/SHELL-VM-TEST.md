@@ -115,7 +115,14 @@ The ISO workflow also runs a graphical QEMU smoke test for BIOS and UEFI/OVMF, c
 
 ## VirtualBox firmware tests
 
-Create two disposable Linux VMs using the same ISO:
+The repository includes a safe `VBoxManage` launcher. It creates a disposable VM without a virtual hard disk, attaches the ISO as a read-only DVD, configures NAT, 4 GB RAM and 2 CPUs, then starts its GUI. Run it once per firmware mode:
+
+```bash
+bash scripts/run-virtualbox-smoke.sh MAC-OS-amd64.iso bios
+bash scripts/run-virtualbox-smoke.sh MAC-OS-amd64.iso uefi
+```
+
+The helper refuses to reuse an existing VM name and leaves successfully started VMs registered for manual testing. You can also configure both VMs manually:
 - BIOS VM: System → Motherboard → disable EFI.
 - UEFI VM: System → Motherboard → enable EFI.
 - Assign at least 4 GB RAM and 2 CPUs; attach the ISO as an optical disk.

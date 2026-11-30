@@ -14,6 +14,8 @@ on:
       - "config/package-lists/mac-desktop.list.chroot"
       - "shell/gnome-extension/**"
       - "scripts/run-vm.sh"
+      - "scripts/run-virtualbox-smoke.sh"
+      - "scripts/test-virtualbox-smoke.sh"
       - "scripts/collect-live-diagnostics.sh"
       - "scripts/run-qemu-smoke.sh"
       - "scripts/test-qemu-smoke.sh"
@@ -35,6 +37,8 @@ on:
       - "config/package-lists/mac-desktop.list.chroot"
       - "shell/gnome-extension/**"
       - "scripts/run-vm.sh"
+      - "scripts/run-virtualbox-smoke.sh"
+      - "scripts/test-virtualbox-smoke.sh"
       - "scripts/validate-native.sh"
       - "config/includes.chroot/usr/share/applications/mac-desktop-settings.desktop"
       - "config/includes.chroot/usr/share/icons/hicolor/scalable/apps/mac-desktop-settings.svg"
@@ -54,6 +58,11 @@ jobs:
         run: node --check app.js
       - name: Check native GNOME extension, preferences and package
         run: bash scripts/validate-native.sh
+      - name: Validate disposable VirtualBox boot helper
+        run: |
+          bash -n scripts/run-virtualbox-smoke.sh
+          bash -n scripts/test-virtualbox-smoke.sh
+          bash scripts/test-virtualbox-smoke.sh
       - name: Install GTK runtime for native Notes smoke test
         run: |
           sudo apt-get update
