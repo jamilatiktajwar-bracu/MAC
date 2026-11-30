@@ -20,7 +20,7 @@
 - [x] Add MAC dconf defaults, wallpaper, and boot-theme assets
 - [x] Add generated build hook for dconf compilation and Plymouth initramfs update
 - [x] Complete successful CI ISO build (latest hardware-enabled build: run [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083), commit `0802265`, 2026-11-30; Debian Trixie live-build generated the amd64 hybrid ISO)
-- [x] Verify latest completed Notes-enabled ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,804,861,440 bytes; SHA-256 `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d`; artifact ID `15351593429`; build log confirms Notes GTK/Python, PipeWire/WirePlumber, and common Wi-Fi/graphics/audio firmware packages were installed)
+- [x] Verify latest completed Notes-enabled ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,806,630,912 bytes; SHA-256 `fb32d86f61251f4c53714c1ce8c15e8549ec882ef7e36d3a0e395891c9a4a5d0`; artifact ID `15353924285`; build log confirms Notes GTK/libadwaita, NetworkManager/wpa_supplicant, PCI/Mesa, Orca/AT-SPI/speech, PipeWire/WirePlumber, and common wireless/graphics/audio firmware packages are installed)
 - [x] Add QEMU BIOS/UEFI launch helper and VM test matrix
 - [x] Add QEMU QMP boot-menu Enter injection with a local protocol test
 - [x] Add safe VirtualBox BIOS/EFI live-test launcher and mock command tests (DVD-only, no virtual disk)

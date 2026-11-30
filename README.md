@@ -6,7 +6,7 @@ A macOS-inspired desktop project with original branding and implementation, init
 
 ## Current status
 
-Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. The latest completed Notes-enabled Debian 13 (Trixie) amd64 ISO is commit `b185489` (run [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466)); CI verified SHA-256 `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d`, size 1,804,861,440 bytes, and BIOS/UEFI El Torito entries. The first QEMU run reached the ISOLINUX menu without Enter; the QMP retry sent Enter successfully but exposed an inactive virtio display scanout, so desktop was not reached and UEFI was not attempted. The next retry switches the CI display to standard VGA and windowed GTK. Source commit `4e21762` added QMP Enter injection, protocol tests, PNG validation, and a safe VirtualBox BIOS/EFI VM launcher. Validation run [#46367514771](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367514771) passed, including the QEMU/QMP tests, VirtualBox helper tests, and a GTK Notes UI autosave smoke test under Xvfb. The new ISO build [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849) is queued; VirtualBox guest boot, live-GNOME accessibility, and physical hardware remain unverified. This is not a release-ready OS.
+Browser prototype v0.7-dev, experimental GNOME Shell v0.8-dev features, and a Debian live-ISO build pipeline. The latest completed Notes-enabled Debian 13 (Trixie) amd64 ISO is commit `4e21762` (run [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849)); CI verified SHA-256 `fb32d86f61251f4c53714c1ce8c15e8549ec882ef7e36d3a0e395891c9a4a5d0`, size 1,806,630,912 bytes, BIOS/UEFI El Torito entries, and installed Notes/GTK, libadwaita, NetworkManager/wpa_supplicant, PCI/Mesa diagnostics, Orca/AT-SPI/speech-dispatcher, PipeWire/WirePlumber, and common Wi-Fi/graphics/audio firmware packages. The QEMU retry sent Enter through QMP but the screenshot showed `Display output is not active.` after the guest transition; BIOS did not reach a visible desktop and UEFI was not attempted. Source commit `0412d85` switches the CI guest display to standard VGA and windowed GTK/zoom-to-fit. Validation run [#46448707771](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46448707771) passed, including QEMU/QMP, VirtualBox helper, and GTK Notes autosave smoke tests; its new ISO build [#46448707586](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46448707586) is in progress. VirtualBox guest boot, live-GNOME screen-reader behavior, and physical hardware remain unverified. This is not a release-ready OS.
 
 ## Browser prototype
 
@@ -34,7 +34,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [Live-session diagnostics collector](scripts/collect-live-diagnostics.sh) (also installed as `mac-diagnostics` in the image)
 - [Roadmap](docs/ROADMAP.md)
 - [Native MAC Notes source and storage tests](apps/mac-notes/README.md)
-- [Latest completed Notes-enabled ISO build and artifact](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466)
+- [Latest completed Notes-enabled ISO build and artifact](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849)
 
 ## Development principles
 

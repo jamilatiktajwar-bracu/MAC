@@ -7,23 +7,23 @@ Use one copy of this template per ISO build. Do not mark a test as Pass without 
 | Field | Value |
 |---|---|
 | ISO filename | `MAC-OS-amd64.iso` |
-| SHA-256 | `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d` |
-| Git commit | `b185489a00d3ca1f627ac1d32f20dca2e0bc01ea` |
-| Build Actions run | [#46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466) |
+| SHA-256 | `fb32d86f61251f4c53714c1ce8c15e8549ec882ef7e36d3a0e395891c9a4a5d0` |
+| Git commit | `4e217624f46619c495a5875bde87543b2bcfea7c` |
+| Build Actions run | [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849) |
 | Test date (UTC) | |
 | Host OS / version | |
 | QEMU version | |
 | VirtualBox version | |
 | GNOME Shell version (guest) | |
-| ISO artifact URL / Actions run | [MAC-OS-live-amd64](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466/artifacts/15351593429) |
+| ISO artifact URL / Actions run | [MAC-OS-live-amd64](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849/artifacts/15353924285) |
 | ISO artifact expiry date | 2026-12-07 |
-| ISO size | 1,804,861,440 bytes |
+| ISO size | 1,806,630,912 bytes |
 
 ## Firmware and live boot
 
 | Hypervisor | Firmware | Result (Pass / Fail / Not tested) | Evidence / notes |
 |---|---|---|---|
-| QEMU | BIOS | Fail | Run [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849) sent Enter successfully through QMP, but the screenshot showed QEMU's `Display output is not active.` placeholder after the guest transition. The live desktop was not visible; this is a display-capture/guest-output failure, not confirmation of a kernel crash. Evidence: [QEMU logs/screenshots](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849/artifacts/15354538842). Earlier boot-menu interaction failure: [run #46364156466](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46364156466). |
+| QEMU | BIOS | Fail | Run [#46367516849](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849) sent Enter successfully through QMP, but the screenshot showed QEMU's `Display output is not active.` placeholder after the guest transition. The live desktop was not visible; this is a display-capture/guest-output failure, not confirmation of a kernel crash. Evidence: [QEMU logs/screenshots](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46367516849/artifacts/15354538842). The next retry uses standard VGA and windowed GTK. |
 | QEMU | UEFI / OVMF | Not tested | BIOS did not reach a visible desktop, so the workflow did not proceed to UEFI. The next retry uses standard VGA and windowed GTK. |
 | VirtualBox | BIOS | Not tested | |
 | VirtualBox | UEFI / EFI | Not tested | |
