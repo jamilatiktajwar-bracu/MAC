@@ -44,7 +44,19 @@ export QEMU_SMOKE_FIRMWARES="bios uefi" QEMU_SYSTEM_X86_64="$TMP/bin/qemu-system
 bash "$SCRIPT" "$TMP/test.iso" >/dev/null
 test -s "$TMP/output/mac-qemu-bios.png"
 test -s "$TMP/output/mac-qemu-uefi.png"
-grep -Fq -- '-boot d' "$QEMU_ARGUMENT_LOG"
-grep -Fq "$OVMF_CODE_PATH" "$QEMU_ARGUMENT_LOG"
-grep -Fq "$OVMF_VARS_PATH" "$QEMU_ARGUMENT_LOG"
+if ! grep -Fq -- '-boot d' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU harness did not boot the test ISO from the virtual optical drive." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
+if ! grep -Fq -- "-drive if=pflash,format=raw,readonly=on,file=$OVMF_CODE_PATH" "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU UEFI command did not use the configured read-only OVMF code image." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
+if ! grep -Eq -- '-drive if=pflash,format=raw,file=.*/mac-ovmf-vars\\.[^[:space:]]+' "$QEMU_ARGUMENT_LOG"; then
+  echo "QEMU UEFI command did not use an isolated copy of the OVMF variable store." >&2
+  cat "$QEMU_ARGUMENT_LOG" >&2
+  exit 1
+fi
 echo "QEMU smoke-test harness passed (BIOS, UEFI/OVMF arguments, screenshot and OCR detection)."
