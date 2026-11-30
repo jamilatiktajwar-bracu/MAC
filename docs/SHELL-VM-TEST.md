@@ -68,6 +68,16 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 
 ## Diagnostics
 
+Run the non-invasive collector from the live desktop. It records boot mode, OS/GNOME version, extension state, Notes storage permissions, audio/network/graphics status, firmware errors, suspend capabilities, and recent warnings. It does not perform destructive or interactive tests.
+
+```bash
+mac-diagnostics
+# Optional explicit output path:
+mac-diagnostics "$HOME/mac-os-live-diagnostics.txt"
+```
+
+Review the report before sharing because diagnostic logs can contain local device and account details. Use the manual checklist below for visual, keyboard, sound, microphone, and suspend/resume tests.
+
 ```bash
 gnome-shell --version
 gnome-extensions list

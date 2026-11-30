@@ -29,6 +29,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [QEMU BIOS/UEFI launcher](scripts/run-vm.sh)
 - [ISO build guide](docs/BOOTABLE-ISO.md)
 - [VM test checklist](docs/SHELL-VM-TEST.md)
+- [Live-session diagnostics collector](scripts/collect-live-diagnostics.sh) (also installed as `mac-diagnostics` in the image)
 - [Roadmap](docs/ROADMAP.md)
 - [Native MAC Notes source and storage tests](apps/mac-notes/README.md)
 - [Latest verified hardware-enabled ISO build](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083)

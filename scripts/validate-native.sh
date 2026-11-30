@@ -29,6 +29,8 @@ grep -Fq "Gtk.PropertyExpression.new(Gtk.StringObject.\$gtype, null, 'string')" 
 grep -Fq 'appPicker.set_enable_search(true)' "$EXT/prefs.js"
 node --input-type=module --check < "$EXT/prefs.js"
 bash -n "$ROOT/scripts/run-vm.sh"
+bash -n "$ROOT/scripts/collect-live-diagnostics.sh"
+cmp "$ROOT/scripts/collect-live-diagnostics.sh" "$NOTES_PACKAGE/usr/bin/mac-diagnostics"
 python3 -m json.tool "$EXT/metadata.json" >/dev/null
 PYTHONPYCACHEPREFIX="$TMP/pycache" python3 -m py_compile "$NOTES_SOURCE/mac-notes.py" "$NOTES_SOURCE/notes_storage.py"
 grep -Fq 'self.set_accels_for_action("app.new-note", ["<Primary>n"])' "$NOTES_SOURCE/mac-notes.py"
