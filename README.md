@@ -20,7 +20,7 @@ Then visit http://localhost:8000. The web demo includes boot/lock flow, menu bar
 
 ## Native experiment
 
-The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currently an extension layered on GNOME—not a new kernel, compositor, or standalone OS. The native launcher adapts to smaller displays and monitor changes, with keyboard focus indicators. Native MAC Desktop Settings now exposes dock auto-hide, magnification, and editable favorites with drag-and-drop plus keyboard reordering; the panel menu also provides Home and Downloads shortcuts. The live image explicitly packages the libadwaita runtime required by the preferences UI, a PipeWire/WirePlumber audio stack, common Intel/Broadcom/Atheros/Realtek/MediaTek wireless firmware, Intel/AMD graphics firmware, and Intel SST/SOF audio firmware. Hardware compatibility still requires real-device testing.
+The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currently an extension layered on GNOME—not a new kernel, compositor, or standalone OS. The native launcher adapts to smaller displays and monitor changes, with keyboard focus indicators. Native MAC Desktop Settings now exposes dock auto-hide, magnification, and editable favorites with drag-and-drop plus keyboard reordering; the panel menu also provides Home and Downloads shortcuts. The live image explicitly packages the libadwaita runtime required by the preferences UI, a native MAC Notes application with local multi-note autosave, a PipeWire/WirePlumber audio stack, common Intel/Broadcom/Atheros/Realtek/MediaTek wireless firmware, Intel/AMD graphics firmware, and Intel SST/SOF audio firmware. Native Notes persistence has unit coverage; its GTK UI still requires GNOME runtime testing. Hardware compatibility still requires real-device testing.
 
 - [Visual design system](docs/DESIGN-SYSTEM.md)
 - [Architecture](docs/ARCHITECTURE.md)
@@ -30,6 +30,7 @@ The initial native target is Debian 13 (Trixie) + GNOME/Wayland. MAC is currentl
 - [ISO build guide](docs/BOOTABLE-ISO.md)
 - [VM test checklist](docs/SHELL-VM-TEST.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Native MAC Notes source and storage tests](apps/mac-notes/README.md)
 - [Latest verified hardware-enabled ISO build](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083)
 
 ## Development principles

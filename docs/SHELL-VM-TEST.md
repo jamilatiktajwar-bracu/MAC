@@ -35,6 +35,11 @@ sha256sum -c MAC-OS-amd64.iso.sha256
 - [ ] Files, Web, Text Editor, Settings, Terminal icons show
 - [ ] Dock favorites launch the expected apps
 - [ ] MAC Desktop Settings opens from the application grid and panel menu
+- [ ] MAC Notes appears in the application grid and opens without GTK/libadwaita warnings
+- [ ] Create two notes, rename them, and verify the sidebar selection switches between them
+- [ ] Edit note title/body, wait for autosave, close Notes, reopen it, and confirm content persists
+- [ ] Delete a note and confirm the destructive action requires confirmation
+- [ ] Confirm notes are stored under `~/.local/share/mac-os/notes.json` with user-only file permissions
 - [ ] With auto-hide enabled before login, the Dock starts hidden and reveals when the pointer enters the primary monitor's bottom edge zone
 - [ ] With two monitors, moving to the secondary monitor's bottom edge does not reveal the primary Dock
 - [ ] Dock auto-hide reveals on pointer approach and hides away from the bottom edge

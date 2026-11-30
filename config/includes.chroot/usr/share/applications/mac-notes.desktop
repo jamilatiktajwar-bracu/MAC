@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=MAC Notes
+Comment=Write and organize notes locally
+Exec=mac-notes
+Icon=mac-notes
+Terminal=false
+Type=Application
+Categories=Office;Utility;
+StartupNotify=true

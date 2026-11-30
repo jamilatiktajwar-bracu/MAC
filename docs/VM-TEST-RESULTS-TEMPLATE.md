@@ -44,6 +44,8 @@ A successful El Torito catalog check confirms that boot entries exist in the ima
 | Favorites keyboard Up/Down reorder | Not tested | |
 | Launcher search and keyboard navigation | Not tested | |
 | Files, Web, Settings, Terminal, Text Editor | Not tested | |
+| Native MAC Notes launch, multi-note editing and autosave | Not tested | |
+| MAC Notes delete confirmation and local file permissions | Not tested | |
 | PipeWire / WirePlumber session services | Not tested | |
 | Audio output | Not tested | |
 | Microphone input | Not tested | |

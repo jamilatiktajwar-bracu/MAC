@@ -31,7 +31,7 @@
 - [x] App overview/search launcher with keyboard controls and Super+K hotkey
 - [x] Dock placement follows primary-monitor changes
 - [x] Original wallpaper and dark appearance defaults
-- [ ] Validate menu, dock, launcher, and GNOME integration in VM
+- [ ] Validate menu, dock, launcher, MAC Notes and GNOME integration in VM
 - [ ] Window management polish and desktop behavior
 - [x] Native launcher adapts to smaller displays and monitor changes
 - [x] Launcher search matches application names, descriptions, executable names and desktop IDs; rows have accessible names
@@ -59,7 +59,7 @@
 - [x] Native dock drag-reorder with accessible arrow-button fallback
 - [ ] Software center/package-manager UX
 - [x] Include GNOME System Monitor in the native image
-- [ ] First-party Notes app (native, not web demo)
+- [x] Add first-party MAC Notes GTK4/libadwaita app with multiple notes, local atomic autosave, and delete confirmation (unit-tested storage; GNOME UI runtime test pending)
 
 ## Phase 4 — Installer and release
 - [ ] Installer and disk partition flow

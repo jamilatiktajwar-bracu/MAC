@@ -13,6 +13,10 @@ if grep -Fq -- '--linux-packages none' "$BUILD_SCRIPT"; then
 fi
 grep -Fq -- '--linux-packages linux-image' "$BUILD_SCRIPT"
 grep -Fqx 'linux-image-amd64' "$PACKAGE_LIST"
+grep -Fqx 'python3-gi' "$PACKAGE_LIST"
+grep -Fqx 'gir1.2-gtk-4.0' "$PACKAGE_LIST"
+grep -Fq 'python3-gi' "$BUILD_SCRIPT"
+grep -Fq 'gir1.2-gtk-4.0' "$BUILD_SCRIPT"
 for package in pipewire-audio pipewire-pulse wireplumber alsa-utils pulseaudio-utils firmware-iwlwifi firmware-brcm80211 firmware-atheros firmware-realtek firmware-mediatek firmware-intel-sound firmware-sof-signed firmware-intel-graphics firmware-amd-graphics; do
   grep -Fqx "$package" "$PACKAGE_LIST"
 done
@@ -20,7 +24,7 @@ grep -Fq 'binary/live/vmlinuz' "$BUILD_SCRIPT"
 grep -Fq 'binary/live/initrd.img' "$BUILD_SCRIPT"
 grep -Fq 'unsquashfs -f -d "$APT_SOURCE_TMP" "$LIVE_ROOTFS" etc/apt var/lib/dpkg/status' "$BUILD_SCRIPT"
 grep -Fq 'dpkg-query --admindir="$DPKG_ADMIN_DIR"' "$BUILD_SCRIPT"
-grep -Fq 'VERIFIED_HARDWARE_PACKAGES=' "$BUILD_SCRIPT"
+grep -Fq 'VERIFIED_LIVE_PACKAGES=' "$BUILD_SCRIPT"
 grep -Fq -- '--apt-secure true' "$BUILD_SCRIPT"
 grep -Fq -- '--bootloaders "syslinux grub-efi"' "$BUILD_SCRIPT"
 grep -Fq 'grub-efi-ia32-bin' "$WORKFLOW"

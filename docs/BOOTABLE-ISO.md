@@ -12,7 +12,7 @@ sudo apt install ca-certificates git live-build debootstrap debian-archive-keyri
 sudo bash ./scripts/build-iso.sh
 ```
 
-The build produces `MAC-OS-amd64.iso`, a checksum file, and `MAC-OS-build-manifest.txt`. It uses a hybrid ISO with Syslinux/ISOLINUX for legacy BIOS and GRUB EFI for UEFI, so the same image is intended for optical media and USB block-device boot. The host build tools run inside a Debian Trixie container matching the target distribution. The workflow verifies the SHA-256 and El Torito boot catalog with `scripts/verify-iso.sh`, then extracts the live root filesystem to verify security/updates APT sources and checks critical PipeWire/WirePlumber, Wi-Fi, graphics and audio firmware packages as installed in its dpkg database before uploading the artifact (UTC timestamp, source commit, architecture, size, SHA-256 and verified package inventory). It requires network access and several GB of free space. Builds are not guaranteed byte-for-byte reproducible because Debian packages move.
+The build produces `MAC-OS-amd64.iso`, a checksum file, and `MAC-OS-build-manifest.txt`. It uses a hybrid ISO with Syslinux/ISOLINUX for legacy BIOS and GRUB EFI for UEFI, so the same image is intended for optical media and USB block-device boot. The host build tools run inside a Debian Trixie container matching the target distribution. The workflow verifies the SHA-256 and El Torito boot catalog with `scripts/verify-iso.sh`, then extracts the live root filesystem to verify security/updates APT sources and checks GTK/Python runtime dependencies for MAC Notes plus critical PipeWire/WirePlumber, Wi-Fi, graphics and audio firmware packages as installed in its dpkg database before uploading the artifact (UTC timestamp, source commit, architecture, size, SHA-256 and verified package inventory). It requires network access and several GB of free space. Builds are not guaranteed byte-for-byte reproducible because Debian packages move.
 
 ## GitHub Actions
 
@@ -21,8 +21,9 @@ The **Build MAC OS Live ISO** workflow triggers on relevant source changes and c
 ## Included environment
 
 - Debian 13 (Trixie) amd64 with GNOME Shell, session, GDM
-- Files, Epiphany Web, Terminal, Settings, Text Editor
+- Files, Epiphany Web, Terminal, Settings, Text Editor, native MAC Notes
 - GNOME Extension Preferences, System Monitor, Calculator, Disk Utility
+- GTK4/libadwaita and Python GObject bindings for MAC Notes
 - NetworkManager
 - PipeWire audio services with WirePlumber policy manager, PulseAudio compatibility, and ALSA/PulseAudio command-line diagnostics
 - Common Intel, Broadcom, Atheros, Realtek, and MediaTek wireless firmware; Intel/AMD graphics firmware; and Intel SST/SOF audio firmware (device/driver compatibility is hardware-dependent and still requires testing)

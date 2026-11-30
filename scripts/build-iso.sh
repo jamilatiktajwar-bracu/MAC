@@ -138,6 +138,8 @@ fi
 # dpkg database. This catches packages listed in config but absent after build.
 DPKG_ADMIN_DIR="$APT_SOURCE_TMP/var/lib/dpkg"
 REQUIRED_LIVE_PACKAGES=(
+  python3-gi
+  gir1.2-gtk-4.0
   pipewire-audio
   pipewire-pulse
   wireplumber
@@ -161,7 +163,7 @@ for package in "${REQUIRED_LIVE_PACKAGES[@]}"; do
     exit 1
   fi
 done
-VERIFIED_HARDWARE_PACKAGES="${REQUIRED_LIVE_PACKAGES[*]}"
+VERIFIED_LIVE_PACKAGES="${REQUIRED_LIVE_PACKAGES[*]}"
 rm -rf "$APT_SOURCE_TMP"
 echo "Verified Debian security and updates APT sources inside live root filesystem."
 echo "Verified installed live-image packages: $VERIFIED_HARDWARE_PACKAGES"
@@ -190,7 +192,7 @@ MANIFEST="$ROOT/MAC-OS-build-manifest.txt"
   echo "Live-build: $(lb --version | head -n 1)"
   echo "Bootloaders: Syslinux/ISOLINUX (BIOS) + GRUB EFI (UEFI)"
   echo "Image format: ISO hybrid (optical media + USB block-device boot)"
-  echo "Verified live hardware packages: ${VERIFIED_HARDWARE_PACKAGES:-not checked}"
+  echo "Verified live packages: ${VERIFIED_LIVE_PACKAGES:-not checked}"
   echo "Build tools: Debian Trixie host container (--build-with-chroot false; matched target distribution)"
   if command -v git >/dev/null 2>&1 && git rev-parse --short HEAD >/dev/null 2>&1; then
     echo "Source commit: $(git rev-parse HEAD)"

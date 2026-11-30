@@ -20,6 +20,8 @@ The shell is still an additive extension over GNOME; it does not replace the com
 
 ## Included in the MAC live ISO
 
+The image also ships the separate native MAC Notes app (`mac-notes`) built with GTK4/libadwaita. It is not part of the Shell extension; see [the Notes app guide](../apps/mac-notes/README.md) and [the VM checklist](../docs/SHELL-VM-TEST.md).
+
 The extension is installed system-wide and configured to be enabled by the live environment's dconf defaults. If the session does not load it automatically, enable it in a disposable VM:
 
 ```bash

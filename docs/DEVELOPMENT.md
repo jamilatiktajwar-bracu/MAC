@@ -28,9 +28,9 @@ See [Bootable ISO build guide](BOOTABLE-ISO.md). Trigger the GitHub Actions work
 
 ### Native extension test
 
-The native preferences use libadwaita. The image package list explicitly includes `gir1.2-adw-1` and `libadwaita-1-0`. Run `bash scripts/validate-native.sh` to check JavaScript syntax, strict GSettings schema compilation, desktop launcher metadata, and equality between source and packaged extension files.
+The native preferences use libadwaita. The image package list explicitly includes `gir1.2-adw-1` and `libadwaita-1-0`. The first-party MAC Notes app uses GTK4/libadwaita, supports multiple local notes, and autosaves to the user's data directory with private file permissions. Run `bash scripts/validate-native.sh` to check JavaScript syntax, strict GSettings schema compilation, the native Notes storage unit tests, desktop launcher metadata, and equality between source and packaged files.
 
-See [Shell VM test plan](SHELL-VM-TEST.md). Only test in a disposable Debian GNOME VM; the extension is experimental and not yet validated against a real GNOME Shell session.
+See [Shell VM test plan](SHELL-VM-TEST.md). The Notes storage module has unit tests, but the GTK window, autosave interaction, and screen-reader behavior still require a disposable Debian GNOME VM; the Shell extension is also not yet validated against a real GNOME Shell session.
 
 ### Milestones
 - v0.1: basic desktop UI.
@@ -41,4 +41,4 @@ See [Shell VM test plan](SHELL-VM-TEST.md). Only test in a disposable Debian GNO
 - v0.5.1: panel menu, dock shortcuts, searchable launcher scaffold.
 - v0.5.2: icon dock, running-app indicators, keyboard navigation.
 - v0.6: live ISO build pipeline added.
-- v0.8-dev: native MAC Desktop Settings, editable Dock favorites, auto-hide, reduced-motion support, Debian Trixie ISO build and CI checksum/boot-catalog verification; QEMU/VirtualBox runtime checks remain pending.
+- v0.8-dev: native MAC Desktop Settings, editable Dock favorites, auto-hide, reduced-motion support, first-party MAC Notes with local multi-note autosave, Debian Trixie hardware-enabled ISO build and CI checksum/boot-catalog verification; QEMU/VirtualBox and native GTK runtime checks remain pending.

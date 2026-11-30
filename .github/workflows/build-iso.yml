@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "config/**"
+      - "apps/mac-notes/**"
       - "scripts/build-iso.sh"
       - "scripts/verify-iso.sh"
       - "scripts/test-verify-iso.sh"

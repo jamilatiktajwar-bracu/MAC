@@ -17,6 +17,9 @@ gnome-system-monitor
 gnome-calculator
 gnome-disk-utility
 gnome-text-editor
+# Native first-party MAC Notes (GTK4/libadwaita with local autosave).
+python3-gi
+gir1.2-gtk-4.0
 network-manager
 network-manager-gnome
 # Explicit audio services and simple hardware diagnostics.
