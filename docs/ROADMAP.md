@@ -22,7 +22,10 @@
 - [x] Complete successful CI ISO build (latest hardware-enabled build: run [#46338343083](https://github.com/jamilatiktajwar-bracu/MAC/actions/runs/46338343083), commit `0802265`, 2026-11-30; Debian Trixie live-build generated the amd64 hybrid ISO)
 - [x] Verify latest completed Notes-enabled ISO SHA-256 and BIOS/UEFI El Torito entries in CI (1,804,861,440 bytes; SHA-256 `bc65e4707c0e3e74d5ae867ae806ba95a7801b2a9c01bf2eaad5d523deaa311d`; artifact ID `15351593429`; build log confirms Notes GTK/Python, PipeWire/WirePlumber, and common Wi-Fi/graphics/audio firmware packages were installed)
 - [x] Add QEMU BIOS/UEFI launch helper and VM test matrix
-- [ ] Boot in QEMU/VirtualBox (BIOS and UEFI)
+- [x] Add QEMU QMP boot-menu Enter injection with a local protocol test
+- [x] Add safe VirtualBox BIOS/EFI live-test launcher and mock command tests (DVD-only, no virtual disk)
+- [ ] Complete QEMU live GNOME desktop boot in BIOS and UEFI (initial BIOS run stopped at ISOLINUX menu; QMP fix awaits next ISO build)
+- [ ] Boot in VirtualBox (BIOS and UEFI)
 - [ ] Verify networking, audio, display, and live-session stability (runtime hardware/VM tests still pending)
 
 ## Phase 2 — Desktop experience
@@ -59,7 +62,9 @@
 - [x] Native dock drag-reorder with accessible arrow-button fallback
 - [ ] Software center/package-manager UX
 - [x] Include GNOME System Monitor in the native image
-- [x] Add first-party MAC Notes GTK4/libadwaita app with multiple notes, local atomic autosave, and delete confirmation (unit-tested storage; GNOME UI runtime test pending)
+- [x] Add first-party MAC Notes GTK4/libadwaita app with multiple notes, local atomic autosave, delete confirmation, accessible list/editor labels, and Ctrl+N
+- [x] Exercise Notes GTK window, Ctrl+N, title/body editing, debounce autosave, and private storage in CI under Xvfb
+- [ ] Verify Notes keyboard and Orca screen-reader behavior in live GNOME VM
 
 ## Phase 4 — Installer and release
 - [ ] Installer and disk partition flow
